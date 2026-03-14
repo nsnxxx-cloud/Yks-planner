@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YKS TYT Çalışma Planı</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --surface3: #22223a;
+    --border: #2a2a40;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --accent4: #f8b500;
+    --mat: #6c63ff;
+    --fiz: #43e97b;
+    --kim: #f8b500;
+    --bio: #ff6584;
+    --text: #e8e8f0;
+    --muted: #6b6b88;
+    --card-r: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .mono { font-family: 'Space Mono', monospace; }
+
+  /* LAYOUT */
+  .app { max-width: 960px; margin: 0 auto; padding: 20px 16px 80px; }
+
+  /* HEADER */
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .header-left h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+  .header-left p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .countdown {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 16px;
+    text-align: center;
+  }
+  .countdown .days { font-size: 1.8rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .countdown .label { font-size: 0.65rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+  /* STREAK */
+  .streak-bar {
+    display: flex; gap: 10px; align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-r);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .streak-icon { font-size: 1.6rem; }
+  .streak-info h3 { font-size: 1rem; font-weight: 700; }
+  .streak-info p { font-size: 0.75rem; color: var(--muted); }
+  .streak-num { margin-left: auto; font-size: 2rem; font-weight: 800; color: var(--accent4); }
+
+  /* TABS */
+  .tabs {
+    display: flex; gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+  .tab {
+    flex: 1; min-width: 70px;
+    padding: 8px 10px;
+    background: none; border: none; color: var(--muted);
+    font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 600;
+    border-radius: 7px; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  .tab.active { background: var(--accent); color: #fff; }
+
+  /* SETUP CARD */
+  .setup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-r);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .setup-card h2 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+  .setup-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .setup-row label { font-size: 0.8rem; color: var(--muted); min-width: 140px; }
+  .inp {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: 'Space Mono', monospace;
+    font-size: 0.85rem; padding: 8px 12px; width: 100px;
+  }
+  .inp:focus { outline: none; border-color: var(--accent); }
+  .btn {
+    background: var(--accent); color: #fff; border: none;
+    border-radius: 8px; padding: 10px 20px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn.secondary { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+  .btn.danger { background: #ff4444; }
+  .btn.sm { padding: 6px 12px; font-size: 0.75rem; }
+
+  /* TODAY */
+  .today-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .today-header h2 { font-size: 1.1rem; font-weight: 800; }
+  .today-total {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 12px;
+    font-size: 0.78rem; color: var(--muted);
+  }
+  .today-total span { color: var(--text); font-weight: 700; }
+
+  .lesson-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--lc, var(--accent));
+    border-radius: var(--card-r);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .lesson-block.done { opacity: 0.45; }
+  .lesson-top {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+  }
+  .lesson-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--lc, var(--accent)); flex-shrink: 0;
+  }
+  .lesson-name { font-weight: 700; font-size: 0.95rem; flex: 1; }
+  .lesson-pages {
+    font-family: 'Space Mono', monospace; font-size: 0.8rem;
+    color: var(--muted); background: var(--surface2);
+    border-radius: 6px; padding: 3px 8px;
+  }
+  .lesson-time {
+    font-size: 0.78rem; color: var(--muted); margin-left: auto;
+  }
+  .lesson-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .check-btn {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 7px; color: var(--text); font-family: 'Syne', sans-serif;
+    font-size: 0.75rem; font-weight: 600; padding: 5px 12px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .check-btn:hover { background: var(--surface3); }
+  .check-btn.done-btn { background: var(--accent3); color: #000; border-color: var(--accent3); }
+  .time-input {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 7px; color: var(--text); font-family: 'Space Mono', monospace;
+    font-size: 0.75rem; padding: 5px 8px; width: 70px;
+  }
+  .time-input:focus { outline: none; border-color: var(--accent); }
+
+  /* PROGRESS BARS */
+  .progress-section { margin-bottom: 16px; }
+  .progress-section h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: var(--muted); letter-spacing: 0.5px; }
+  .prog-item { margin-bottom: 10px; }
+  .prog-header { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 4px; }
+  .prog-bar-bg { background: var(--surface2); border-radius: 4px; height: 7px; overflow: hidden; }
+  .prog-bar { height: 100%; border-radius: 4px; transition: width 0.5s; }
+
+  /* WEEKLY */
+  .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px; }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    min-height: 80px;
+  }
+  .day-card.today-card { border-color: var(--accent); }
+  .day-card.past-card { opacity: 0.5; }
+  .day-card:hover { border-color: var(--muted); }
+  .day-name { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .day-num { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+  .day-dots { display: flex; gap: 2px; justify-content: center; flex-wrap: wrap; }
+  .day-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .day-check { font-size: 1rem; margin-top: 4px; }
+
+  /* REPORT */
+  .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-r);
+    padding: 14px;
+  }
+  .stat-card .val { font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .stat-card .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+
+  /* DENEME */
+  .deneme-form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: flex-end; }
+  .deneme-field { display: flex; flex-direction: column; gap: 4px; }
+  .deneme-field label { font-size: 0.72rem; color: var(--muted); }
+  .deneme-field .inp { width: 80px; }
+  .deneme-table {
+    width: 100%; border-collapse: collapse; font-size: 0.8rem;
+    background: var(--surface); border-radius: var(--card-r); overflow: hidden;
+  }
+  .deneme-table th {
+    background: var(--surface2); padding: 8px 10px;
+    text-align: left; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.5px;
+  }
+  .deneme-table td { padding: 8px 10px; border-top: 1px solid var(--border); }
+  .net-change { font-weight: 700; }
+  .net-up { color: var(--accent3); }
+  .net-down { color: var(--accent2); }
+
+  /* SETTINGS */
+  .settings-section { margin-bottom: 20px; }
+  .settings-section h3 { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .settings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .setting-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .setting-item label { font-size: 0.75rem; color: var(--muted); display: block; margin-bottom: 6px; }
+  .setting-item .inp { width: 100%; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    display: flex; align-items: center; justify-content: center; z-index: 100;
+    padding: 20px;
+  }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px; width: 100%; max-width: 400px;
+  }
+  .modal h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: 16px; }
+  .modal-row { margin-bottom: 12px; }
+  .modal-row label { font-size: 0.78rem; color: var(--muted); display: block; margin-bottom: 5px; }
+  .modal-row .inp { width: 100%; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--accent); color: #fff; border-radius: 10px;
+    padding: 10px 20px; font-size: 0.85rem; font-weight: 600;
+    transition: transform 0.3s; z-index: 200; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+  .empty { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 30px; }
+
+  /* QUOTE */
+  .quote-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid var(--accent);
+    border-radius: var(--card-r);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex; gap: 12px; align-items: center;
+  }
+  .quote-text { font-size: 0.85rem; font-style: italic; color: #ccc; flex: 1; line-height: 1.5; }
+  .quote-refresh { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--accent); }
+
+  /* BADGES */
+  .badge-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .badge {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 14px;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.3s;
+  }
+  .badge.earned { border-color: var(--accent4); background: rgba(248,181,0,0.08); }
+  .badge.earned .badge-icon { filter: none; }
+  .badge .badge-icon { font-size: 1.4rem; filter: grayscale(1) opacity(0.3); }
+  .badge .badge-name { font-size: 0.78rem; font-weight: 700; }
+  .badge .badge-desc { font-size: 0.65rem; color: var(--muted); }
+
+  /* GOALS */
+  .goal-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .goal-row label { font-size: 0.78rem; color: var(--muted); min-width: 80px; }
+  .goal-current { font-size: 0.8rem; font-weight: 700; }
+
+  /* HOLIDAY */
+  .holiday-card { 
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* CHART */
+  .chart-container { position: relative; width: 100%; }
+  canvas { width: 100% !important; border-radius: 8px; }
+
+  /* WEAK TOPICS */
+  .weak-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 9px; padding: 10px 14px; margin-bottom: 6px;
+  }
+
+  /* FOCUS MODE */
+  .focus-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 500;
+    background: #0a0a0f;
+    flex-direction: column; align-items: center; justify-content: center;
+    padding: 30px;
+  }
+  .focus-overlay.active { display: flex; }
+  .focus-subject { font-size: 3rem; margin-bottom: 8px; }
+  .focus-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; text-align: center; }
+  .focus-pages { font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--muted); margin-bottom: 30px; }
+  .focus-timer { font-family: 'Space Mono', monospace; font-size: 4rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; line-height: 1; }
+  .focus-timer-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; }
+  .focus-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .focus-progress-wrap { width: 100%; max-width: 360px; margin-bottom: 30px; }
+  .focus-progress-bg { background: var(--surface2); border-radius: 6px; height: 8px; overflow: hidden; }
+  .focus-progress-bar { height: 100%; border-radius: 6px; background: var(--accent); transition: width 0.5s; }
+
+  /* CONFETTI */
+  #confettiCanvas {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    width: 100%; height: 100%;
+  }
+
+  /* WEEKLY REPORT */
+  .weekly-report-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid var(--accent);
+    border-radius: var(--card-r); padding: 16px; margin-bottom: 16px;
+  }
+  .weekly-report-card h3 { font-size: .9rem; font-weight: 800; margin-bottom: 10px; color: var(--accent); }
+
+  /* REVIEW */
+  .review-badge {
+    background: rgba(255,101,132,0.15); border: 1px solid var(--accent2);
+    border-radius: 6px; padding: 2px 7px; font-size: .65rem; font-weight: 700;
+    color: var(--accent2); margin-left: 6px;
+  }
+
+  /* LOGIN */
+  .login-overlay {
+    position: fixed; inset: 0; z-index: 600;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 30px;
+  }
+  .login-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 36px 32px;
+    width: 100%; max-width: 360px; text-align: center;
+  }
+  .login-card h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+  .login-card p { font-size: .85rem; color: var(--muted); margin-bottom: 28px; line-height: 1.5; }
+  .google-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #fff; color: #333; border: none;
+    border-radius: 10px; padding: 12px 24px; width: 100%;
+    font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 700;
+    cursor: pointer; transition: opacity .2s;
+  }
+  .google-btn:hover { opacity: .9; }
+  /* SYNC STATUS */
+  .sync-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--muted); display: inline-block; margin-right: 4px;
+  }
+  .sync-dot.synced { background: var(--accent3); }
+  .sync-dot.syncing { background: var(--accent4); animation: pulse 1s infinite; }
+  .sync-dot.error { background: var(--accent2); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  @media(max-width: 600px) {
+    .week-grid { grid-template-columns: repeat(7,1fr); gap: 3px; }
+    .day-card { padding: 5px 3px; min-height: 60px; }
+    .day-num { font-size: 0.85rem; }
+    .report-grid { grid-template-columns: repeat(2,1fr); }
+    .settings-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<!-- LOGIN OVERLAY -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div style="font-size:3rem;margin-bottom:12px;">📚</div>
+    <h2>YKS TYT Planer</h2>
+    <p>Tüm cihazlarında senkronize çalışma takibi için Google hesabınla giriş yap.</p>
+    <button class="google-btn" onclick="signInWithGoogle()">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Google ile Giriş Yap
+    </button>
+    <p style="margin-top:16px;font-size:.72rem;color:var(--muted);">Veriler Firebase'de güvenle saklanır.</p>
+  </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- FOCUS MODE OVERLAY -->
+<div class="focus-overlay" id="focusOverlay">
+  <!-- Setup screen -->
+  <div id="focusSetup">
+    <div style="font-size:2.5rem;margin-bottom:12px;">🎯</div>
+    <div style="font-size:1.4rem;font-weight:800;margin-bottom:20px;">Odak Modu</div>
+    <div style="display:flex;flex-direction:column;gap:14px;width:100%;max-width:300px;margin-bottom:28px;">
+      <div style="display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;">
+        <span style="font-size:1rem;">🧠</span>
+        <label style="font-size:.82rem;color:var(--muted);flex:1;">Çalışma süresi</label>
+        <input type="number" id="focusWorkMin" value="25" min="5" max="90" step="5"
+          style="width:60px;background:var(--surface);border:1px solid var(--border);border-radius:7px;color:var(--text);font-family:'Space Mono',monospace;font-size:.9rem;padding:5px 8px;text-align:center;">
+        <span style="font-size:.75rem;color:var(--muted);">dk</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;">
+        <span style="font-size:1rem;">☕</span>
+        <label style="font-size:.82rem;color:var(--muted);flex:1;">Mola süresi</label>
+        <input type="number" id="focusBreakMin" value="5" min="1" max="30" step="1"
+          style="width:60px;background:var(--surface);border:1px solid var(--border);border-radius:7px;color:var(--text);font-family:'Space Mono',monospace;font-size:.9rem;padding:5px 8px;text-align:center;">
+        <span style="font-size:.75rem;color:var(--muted);">dk</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn" onclick="beginFocusSession()" style="padding:12px 32px;font-size:.95rem;">▶ Başla</button>
+      <button class="btn danger sm" onclick="exitFocusMode()" style="padding:12px 18px;">✕</button>
+    </div>
+  </div>
+
+  <!-- Active session screen -->
+  <div id="focusSession" style="display:none;flex-direction:column;align-items:center;">
+    <div class="focus-subject" id="focusEmoji">📐</div>
+    <div class="focus-title" id="focusTitle">Matematik</div>
+    <div class="focus-pages" id="focusPages">sf. 1–10</div>
+    <div class="focus-timer" id="focusTimer">25:00</div>
+    <div class="focus-timer-label" id="focusLabel">ÇALIŞMA SÜRESİ</div>
+    <div class="focus-progress-wrap">
+      <div class="focus-progress-bg">
+        <div class="focus-progress-bar" id="focusProgressBar" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="focus-actions">
+      <button class="btn secondary" onclick="toggleFocusPause()" id="focusPauseBtn">⏸ Duraklat</button>
+      <button class="btn secondary" onclick="skipFocusPhase()">⏭ Atla</button>
+      <button class="btn secondary" onclick="showFocusSetup()">⚙ Ayar</button>
+      <button class="btn danger sm" onclick="exitFocusMode()">✕ Çık</button>
+    </div>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <div class="header">
+    <div class="header-left">
+      <h1 id="appTitle" onclick="editAppName()" style="cursor:pointer;" title="İsmi değiştir">📚 YKS TYT Planer</h1>
+      <p id="todayLabel" class="mono"></p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span id="syncStatus" style="font-size:.7rem;color:var(--muted);display:flex;align-items:center;cursor:pointer;" onclick="showUserMenu()" title="Hesap">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncLabel">—</span>
+      </span>
+      <button onclick="toggleFullscreen()" title="Tam Ekran" style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted);" id="fsBtn">⛶</button>
+      <div class="countdown">
+        <div class="days mono" id="daysLeft">—</div>
+        <div class="label">programa kalan</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="streak-bar">
+    <div class="streak-icon">🔥</div>
+    <div class="streak-info">
+      <h3>Günlük Streak</h3>
+      <p id="streakSub">Bugün çalıştın mı?</p>
+    </div>
+    <div class="streak-num mono" id="streakNum">0</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('today')">Bugün</button>
+    <button class="tab" onclick="switchTab('week')">Haftalık</button>
+    <button class="tab" onclick="switchTab('history')">📅 Geçmiş</button>
+    <button class="tab" onclick="switchTab('tests')">Testler</button>
+    <button class="tab" onclick="switchTab('review')">🔁 Tekrar</button>
+    <button class="tab" onclick="switchTab('report')">Rapor</button>
+    <button class="tab" onclick="switchTab('badges')">🏅</button>
+    <button class="tab" onclick="switchTab('net')">🧮 Net</button>
+    <button class="tab" onclick="switchTab('deneme')">Denemeler</button>
+    <button class="tab" onclick="switchTab('settings')">Ayarlar</button>
+  </div>
+
+  <!-- TODAY TAB -->
+  <div id="tab-today">
+    <div class="quote-card" id="quoteCard">
+      <span style="font-size:1.4rem">💬</span>
+      <div class="quote-text" id="quoteText">Yükleniyor...</div>
+      <button class="quote-refresh" onclick="showNewQuote()" title="Yeni söz">↻</button>
+    </div>
+    <div class="today-header">
+      <h2 id="todayTitle">Bugünün Programı</h2>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <div class="today-total">Toplam: <span id="todayTotalMin">0</span> dk</div>
+        <button class="btn sm" onclick="startFocusMode()" title="Odak Modu" style="padding:6px 10px;">🎯</button>
+      </div>
+    </div>
+    <div id="todayContent"></div>
+  </div>
+
+  <!-- WEEK TAB -->
+  <div id="tab-week" style="display:none">
+    <div class="today-header">
+      <h2>Haftalık Program</h2>
+      <button class="btn sm secondary" onclick="regenerateWeek()">↺ Yenile</button>
+    </div>
+    <div class="week-grid" id="weekGrid"></div>
+    <div id="weekDayDetail"></div>
+  </div>
+
+  <!-- HISTORY TAB -->
+  <div id="tab-history" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+      <h2 style="font-size:1.1rem;font-weight:800;">📅 Program Geçmişi</h2>
+      <select id="historyMonth" class="inp" style="width:auto" onchange="renderHistory()"></select>
+    </div>
+    <div id="historyContent"></div>
+  </div>
+
+  <!-- REPORT TAB -->
+  <div id="tab-report" style="display:none">
+    <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:14px;">📊 İstatistikler</h2>
+    <div id="weeklyReportBanner"></div>
+    <div class="report-grid" id="reportGrid"></div>
+    <hr class="divider">
+    <div class="progress-section">
+      <h3>DERS İLERLEMESİ</h3>
+      <div id="progressBars"></div>
+    </div>
+    <hr class="divider">
+    <div style="margin-bottom:16px;">
+      <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">TAHMİNİ ÇÖZÜLEN SORU</h3>
+      <div id="questionEstimate"></div>
+    </div>
+    <hr class="divider">
+    <div style="margin-bottom:16px;">
+      <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">HEDEF NET TAKİBİ</h3>
+      <div id="goalTracker"></div>
+    </div>
+    <hr class="divider">
+    <div style="margin-bottom:16px;">
+      <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">DERS BAZLI SÜRE DAĞILIMI</h3>
+      <div class="chart-container" style="max-width:280px;margin:0 auto;">
+        <canvas id="pieChart" width="280" height="280"></canvas>
+      </div>
+    </div>
+    <hr class="divider">
+    <div style="margin-bottom:16px;">
+      <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">ZAYİF KONULAR</h3>
+      <p style="font-size:.72rem;color:var(--muted);margin-bottom:10px;">En az çalışılan bölümler (henüz tamamlanmamış)</p>
+      <div id="weakTopics"></div>
+    </div>
+    <hr class="divider">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">AYLIK ÖZET</h3>
+        <select id="monthSelect" class="inp" style="width:auto" onchange="renderReport()"></select>
+      </div>
+      <div id="monthReport"></div>
+    </div>
+  </div>
+
+  <!-- BADGES TAB -->
+  <div id="tab-badges" style="display:none">
+    <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:6px;">🏅 Rozetler</h2>
+    <p style="font-size:.75rem;color:var(--muted);margin-bottom:16px;">Başarılarını takip et!</p>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+
+  <!-- REVIEW TAB -->
+  <div id="tab-review" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:8px;">
+      <h2 style="font-size:1.1rem;font-weight:800;">🔁 Tekrar Programı</h2>
+      <button class="btn sm secondary" onclick="renderReview()">↺ Yenile</button>
+    </div>
+    <p style="font-size:.75rem;color:var(--muted);margin-bottom:16px;">Tamamladığın bölümler belirli günler sonra tekrar listene düşer. Tekrar yaptıktan sonra işaretle.</p>
+    <div id="reviewDue" style="margin-bottom:20px;"></div>
+    <hr class="divider">
+    <div style="margin-bottom:10px;">
+      <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">YAKLAŞAN TEKRARLAR</h3>
+      <div id="reviewUpcoming"></div>
+    </div>
+  </div>
+
+  <div id="tab-tests" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+      <h2 style="font-size:1.1rem;font-weight:800;">📋 Test Takibi</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn sm secondary" onclick="filterTests('all')" id="tf-all">Tümü</button>
+        <button class="btn sm secondary" onclick="filterTests('mat')" id="tf-mat" style="border-color:var(--mat);color:var(--mat)">📐 Mat</button>
+        <button class="btn sm secondary" onclick="filterTests('fiz')" id="tf-fiz" style="border-color:var(--fiz);color:var(--fiz)">⚡ Fiz</button>
+        <button class="btn sm secondary" onclick="filterTests('kim')" id="tf-kim" style="border-color:var(--kim);color:var(--kim)">🧪 Kim</button>
+        <button class="btn sm secondary" onclick="filterTests('bio')" id="tf-bio" style="border-color:var(--bio);color:var(--bio)">🧬 Bio</button>
+      </div>
+    </div>
+    <p style="font-size:.75rem;color:var(--muted);margin-bottom:14px;">Yaptığın bölümleri işaretle — program otomatik güncellenir, o sayfalar plana dahil edilmez.</p>
+    <div id="testsContent"></div>
+  </div>
+
+  <!-- NET HESAPLAYICI TAB -->
+  <div id="tab-net" style="display:none">
+    <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:6px;">🧮 TYT Net Hesaplayıcı</h2>
+    <p style="font-size:.75rem;color:var(--muted);margin-bottom:16px;">Doğru ve yanlış sayını gir, net otomatik hesaplanır. (Net = Doğru − Yanlış÷4)</p>
+
+    <div id="netCards" style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;"></div>
+
+    <div style="background:var(--surface);border:1px solid var(--accent);border-radius:var(--card-r);padding:18px;margin-bottom:16px;">
+      <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">TOPLAM</div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
+        <div>
+          <div style="font-size:2.2rem;font-weight:800;color:var(--accent);font-family:'Space Mono',monospace;" id="netTotal">0.00</div>
+          <div style="font-size:.7rem;color:var(--muted);">Fen toplam net</div>
+        </div>
+        <div id="netGoalStatus"></div>
+      </div>
+    </div>
+
+    <button class="btn secondary sm" onclick="resetNetCalc()">↺ Sıfırla</button>
+  </div>
+
+  <!-- DENEME TAB -->
+  <div id="tab-deneme" style="display:none">
+    <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:14px;">📝 Deneme Takibi</h2>
+    <div class="setup-card">
+      <h2>Yeni Deneme Ekle</h2>
+      <div class="deneme-form" id="deneForm">
+        <div class="deneme-field"><label>Tarih</label><input type="date" id="deneDate" class="inp" style="width:130px"></div>
+        <div class="deneme-field"><label>Mat Net</label><input type="number" step="0.25" id="deneM" class="inp" placeholder="0"></div>
+        <div class="deneme-field"><label>Fiz Net</label><input type="number" step="0.25" id="deneF" class="inp" placeholder="0"></div>
+        <div class="deneme-field"><label>Kim Net</label><input type="number" step="0.25" id="deneK" class="inp" placeholder="0"></div>
+        <div class="deneme-field"><label>Bio Net</label><input type="number" step="0.25" id="deneB" class="inp" placeholder="0"></div>
+        <div class="deneme-field"><label>&nbsp;</label><button class="btn" onclick="addDeneme()">Ekle</button></div>
+      </div>
+    </div>
+    <div id="deneTable"></div>
+  </div>
+
+  <!-- SETTINGS TAB -->
+  <div id="tab-settings" style="display:none">
+    <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:14px;">⚙️ Ayarlar</h2>
+
+    <div class="settings-section">
+      <h3>Tema Rengi</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px;" id="themeSwatches">
+        <div onclick="setTheme('purple')" style="width:32px;height:32px;border-radius:50%;background:#6c63ff;cursor:pointer;border:3px solid transparent;" data-theme="purple"></div>
+        <div onclick="setTheme('blue')"   style="width:32px;height:32px;border-radius:50%;background:#2979ff;cursor:pointer;border:3px solid transparent;" data-theme="blue"></div>
+        <div onclick="setTheme('teal')"   style="width:32px;height:32px;border-radius:50%;background:#00bcd4;cursor:pointer;border:3px solid transparent;" data-theme="teal"></div>
+        <div onclick="setTheme('green')"  style="width:32px;height:32px;border-radius:50%;background:#00c853;cursor:pointer;border:3px solid transparent;" data-theme="green"></div>
+        <div onclick="setTheme('orange')" style="width:32px;height:32px;border-radius:50%;background:#ff6d00;cursor:pointer;border:3px solid transparent;" data-theme="orange"></div>
+        <div onclick="setTheme('red')"    style="width:32px;height:32px;border-radius:50%;background:#f44336;cursor:pointer;border:3px solid transparent;" data-theme="red"></div>
+        <div onclick="setTheme('pink')"   style="width:32px;height:32px;border-radius:50%;background:#e91e63;cursor:pointer;border:3px solid transparent;" data-theme="pink"></div>
+      </div>
+    </div>
+    <div class="settings-section">
+      <h3>Ses Efektleri</h3>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <label style="font-size:.82rem;color:var(--muted);">Tamamlama sesi</label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="soundEnabled" onchange="saveSoundPref()" style="width:16px;height:16px;accent-color:var(--accent);">
+          <span style="font-size:.82rem;">Açık</span>
+        </label>
+        <button class="btn sm secondary" onclick="testSound()">▶ Test</button>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="settings-section">
+      <h3>YKS Tarihi</h3>
+      <div class="setup-row">
+        <label>TYT Sınav Tarihi</label>
+        <input type="date" id="examDate" class="inp" style="width:150px" onchange="saveExamDate()">
+      </div>
+    </div>
+    <div class="settings-section">
+      <h3>Program Başlangıç Tarihi</h3>
+      <p style="font-size:.72rem;color:var(--muted);margin-bottom:8px;">Programı farklı bir tarihten başlatmak istersen değiştir. Gelecekteki planlar yeniden oluşturulur.</p>
+      <div class="setup-row">
+        <input type="date" id="startDateInp" class="inp" style="width:150px">
+        <button class="btn" onclick="saveStartDate()">Uygula</button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <h3>Soru Yoğunluğu (sayfa başı soru)</h3>
+      <p style="font-size:.72rem;color:var(--muted);margin-bottom:8px;">Raporda çözülen tahmini soru sayısını hesaplamak için kullanılır.</p>
+      <div class="settings-grid">
+        <div class="setting-item"><label>📐 Mat (soru/sayfa)</label><input type="number" id="qpMat" class="inp" value="10" min="1" step="1"></div>
+        <div class="setting-item"><label>⚡ Fiz (soru/sayfa)</label><input type="number" id="qpFiz" class="inp" value="8" min="1" step="1"></div>
+        <div class="setting-item"><label>🧪 Kim (soru/sayfa)</label><input type="number" id="qpKim" class="inp" value="8" min="1" step="1"></div>
+        <div class="setting-item"><label>🧬 Bio (soru/sayfa)</label><input type="number" id="qpBio" class="inp" value="8" min="1" step="1"></div>
+      </div>
+      <div style="margin-top:10px;"><button class="btn" onclick="saveQDensity()">Kaydet</button></div>
+    </div>
+    <hr class="divider">
+    <div class="settings-section">
+      <h3>Günlük Çalışma Süresi</h3>
+      <div class="setup-row">
+        <label>Toplam günlük süre (dakika)</label>
+        <input type="number" id="dailyMin" class="inp" value="120" min="60" max="600" step="10">
+        <button class="btn" onclick="saveDailyPlan()">Uygula & Yeniden Planla</button>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="settings-section">
+      <h3>Sayfa Başı Dakika (Tekli)</h3>
+      <div class="settings-grid">
+        <div class="setting-item">
+          <label>📐 Matematik (dk/sayfa)</label>
+          <input type="number" id="spMat" class="inp" step="0.5" min="1">
+        </div>
+        <div class="setting-item">
+          <label>⚡ Fizik (dk/sayfa)</label>
+          <input type="number" id="spFiz" class="inp" step="0.5" min="1">
+        </div>
+        <div class="setting-item">
+          <label>🧪 Kimya (dk/sayfa)</label>
+          <input type="number" id="spKim" class="inp" step="0.5" min="1">
+        </div>
+        <div class="setting-item">
+          <label>🧬 Biyoloji (dk/sayfa)</label>
+          <input type="number" id="spBio" class="inp" step="0.5" min="1">
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label style="font-size:.8rem;color:var(--muted)">Hepsine aynı:</label>
+          <input type="number" id="spAll" class="inp" style="width:80px" placeholder="dk" step="0.5" min="1">
+          <button class="btn sm secondary" onclick="applyAllSP()">Uygula</button>
+        </div>
+        <button class="btn" onclick="saveSpeedSettings()">Kaydet & Yeniden Planla</button>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="settings-section">
+      <h3>Soru Bankası Sayfa Sayısı</h3>
+      <div class="settings-grid">
+        <div class="setting-item"><label>📐 Matematik</label><input type="number" id="pgMat" class="inp"></div>
+        <div class="setting-item"><label>⚡ Fizik</label><input type="number" id="pgFiz" class="inp"></div>
+        <div class="setting-item"><label>🧪 Kimya</label><input type="number" id="pgKim" class="inp"></div>
+        <div class="setting-item"><label>🧬 Biyoloji</label><input type="number" id="pgBio" class="inp"></div>
+      </div>
+      <div style="margin-top:10px;">
+        <button class="btn" onclick="savePageSettings()">Kaydet & Yeniden Planla</button>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="settings-section">
+      <h3>Güne Göre Çalışma Süresi</h3>
+      <p style="font-size:.75rem;color:var(--muted);margin-bottom:12px;">Her gün için farklı süre girebilirsin. Boş bırakırsan varsayılan günlük süre kullanılır.</p>
+      <div class="settings-grid">
+        <div class="setting-item"><label>Pazartesi (dk)</label><input type="number" id="dayMin_1" class="inp" placeholder="varsayılan" min="0" max="600" step="10"></div>
+        <div class="setting-item"><label>Salı (dk)</label><input type="number" id="dayMin_2" class="inp" placeholder="varsayılan" min="0" max="600" step="10"></div>
+        <div class="setting-item"><label>Çarşamba (dk)</label><input type="number" id="dayMin_3" class="inp" placeholder="varsayılan" min="0" max="600" step="10"></div>
+        <div class="setting-item"><label>Perşembe (dk)</label><input type="number" id="dayMin_4" class="inp" placeholder="varsayılan" min="0" max="600" step="10"></div>
+        <div class="setting-item"><label>Cuma (dk)</label><input type="number" id="dayMin_5" class="inp" placeholder="varsayılan" min="0" max="600" step="10"></div>
+        <div class="setting-item"><label>Cumartesi (dk)</label><input type="number" id="dayMin_6" class="inp" placeholder="varsayılan" min="0" max="600" step="10"></div>
+        <div class="setting-item"><label>Pazar (dk)</label><input type="number" id="dayMin_0" class="inp" placeholder="varsayılan" min="0" max="600" step="10"></div>
+      </div>
+      <div style="margin-top:10px;">
+        <button class="btn" onclick="saveDayMinSettings()">Kaydet & Yeniden Planla</button>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="settings-section">
+      <h3>Hedef Netler</h3>
+      <p style="font-size:.72rem;color:var(--muted);margin-bottom:10px;">Deneme sınavlarında ulaşmak istediğin hedef netleri gir.</p>
+      <div class="settings-grid">
+        <div class="setting-item"><label>📐 Mat hedef net</label><input type="number" id="goalMat" class="inp" step="0.5" min="0" max="40" placeholder="ör: 25"></div>
+        <div class="setting-item"><label>⚡ Fiz hedef net</label><input type="number" id="goalFiz" class="inp" step="0.5" min="0" max="14" placeholder="ör: 10"></div>
+        <div class="setting-item"><label>🧪 Kim hedef net</label><input type="number" id="goalKim" class="inp" step="0.5" min="0" max="13" placeholder="ör: 9"></div>
+        <div class="setting-item"><label>🧬 Bio hedef net</label><input type="number" id="goalBio" class="inp" step="0.5" min="0" max="13" placeholder="ör: 9"></div>
+      </div>
+      <div style="margin-top:10px;"><button class="btn" onclick="saveGoals()">Kaydet</button></div>
+    </div>
+    <hr class="divider">
+    <div class="settings-section">
+      <h3>Tatil / Boş Gün</h3>
+      <p style="font-size:.72rem;color:var(--muted);margin-bottom:10px;">İşaretlediğin günler plandan çıkar, kalan içerik sonraki günlere kayar.</p>
+      <div class="setup-row">
+        <input type="date" id="holidayDate" class="inp" style="width:150px">
+        <button class="btn sm" onclick="addHoliday()">Ekle</button>
+      </div>
+      <div id="holidayList"></div>
+    </div>
+    <hr class="divider">
+    <div class="settings-section">
+      <h3>2. Kaynak Kitap</h3>
+      <p style="font-size:.72rem;color:var(--muted);margin-bottom:12px;">Farklı bir yayınevinden ek kaynak kullanıyorsan buraya ekle. Program her iki kitabı birden takip eder.</p>
+      <div class="settings-grid">
+        <div class="setting-item"><label>📐 Mat 2. Kitap Sayfası</label><input type="number" id="b2pgMat" class="inp" placeholder="0"></div>
+        <div class="setting-item"><label>⚡ Fiz 2. Kitap Sayfası</label><input type="number" id="b2pgFiz" class="inp" placeholder="0"></div>
+        <div class="setting-item"><label>🧪 Kim 2. Kitap Sayfası</label><input type="number" id="b2pgKim" class="inp" placeholder="0"></div>
+        <div class="setting-item"><label>🧬 Bio 2. Kitap Sayfası</label><input type="number" id="b2pgBio" class="inp" placeholder="0"></div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div>
+          <label style="font-size:.75rem;color:var(--muted);display:block;margin-bottom:4px;">Dk/sayfa (hepsi için)</label>
+          <input type="number" id="b2sp" class="inp" style="width:80px" placeholder="dk" step="0.5" min="1">
+        </div>
+        <button class="btn" style="align-self:flex-end;" onclick="saveSecondBook()">Kaydet & Ekle</button>
+        <button class="btn danger sm" style="align-self:flex-end;" onclick="removeSecondBook()">Kaldır</button>
+      </div>
+      <div id="secondBookStatus" style="margin-top:8px;font-size:.75rem;color:var(--muted);"></div>
+    </div>
+    <hr class="divider">
+    <div class="settings-section">
+      <h3>Tehlike Bölgesi</h3>
+      <button class="btn danger sm" onclick="resetAll()">🗑 Tüm Veriyi Sıfırla</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL for week day detail -->
+<div class="modal-overlay" id="dayModal" style="display:none" onclick="closeDayModal(event)">
+  <div class="modal">
+    <h2 id="modalTitle">Gün Detayı</h2>
+    <div id="modalContent"></div>
+    <div class="modal-actions">
+      <button class="btn secondary" style="flex:1" onclick="document.getElementById('dayModal').style.display='none'">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Firebase'i dinamik olarak yükle, sonra uygulamayı başlat
+async function loadFirebase() {
+  return new Promise((resolve, reject) => {
+    const scripts = [
+      'https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js',
+      'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js',
+      'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js'
+    ];
+    let loaded = 0;
+    scripts.forEach(src => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = () => { loaded++; if (loaded === scripts.length) resolve(); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  });
+}
+
+loadFirebase().then(() => { startApp(); }).catch(e => {
+  // Firebase CDN blocked (e.g. in restricted environments) - run offline
+  startApp(true);
+});
+function startApp(noFirebase) {
+// ============================================================
+// FIREBASE
+// ============================================================
+let auth = null, db = null, currentUser = null, syncTimeout = null;
+
+if (!noFirebase && typeof firebase !== 'undefined') {
+  const firebaseConfig = {
+    apiKey: "AIzaSyAwv_lP0isRrWD6tkeyJaKyDrkew17I968",
+    authDomain: "yks-planner-e29e5.firebaseapp.com",
+    projectId: "yks-planner-e29e5",
+    storageBucket: "yks-planner-e29e5.firebasestorage.app",
+    messagingSenderId: "795163392065",
+    appId: "1:795163392065:web:86efe23ed2642c3d186ec0"
+  };
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+} else {
+  // No Firebase - hide login, run locally
+  document.getElementById('loginOverlay').style.display = 'none';
+  setSyncStatus('offline', 'Çevrimdışı');
+}
+
+function signInWithGoogle() {
+  if (!auth) return;
+  const provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider).catch(e => toast('Giriş hatası: ' + e.message));
+}
+
+function signOut() {
+  if (!auth) return;
+  auth.signOut();
+}
+
+function showUserMenu() {
+  if (!currentUser) return;
+  if (confirm(`${currentUser.displayName} olarak giriş yapıldı.\n\nÇıkış yapmak istiyor musun?`)) {
+    signOut();
+  }
+}
+
+if (auth) {
+  auth.onAuthStateChanged(user => {
+    currentUser = user;
+    if (user) {
+      document.getElementById('loginOverlay').style.display = 'none';
+      setSyncStatus('syncing', user.displayName);
+      loadFromFirebase();
+    } else {
+      document.getElementById('loginOverlay').style.display = 'flex';
+      setSyncStatus('offline', 'Giriş yok');
+    }
+  });
+}
+
+function setSyncStatus(state, label) {
+  const dot = document.getElementById('syncDot');
+  const lbl = document.getElementById('syncLabel');
+  if (!dot || !lbl) return;
+  dot.className = 'sync-dot ' + state;
+  lbl.textContent = label || '';
+}
+
+async function loadFromFirebase() {
+  if (!currentUser) return;
+  try {
+    const doc = await db.collection('users').doc(currentUser.uid).get();
+    if (doc.exists) {
+      const data = doc.data();
+      S = Object.assign(defaultState(), data);
+      ensureScheduleForWeek();
+      renderAll();
+    } else {
+      // First time - push local data
+      await pushToFirebase();
+    }
+    setSyncStatus('synced', currentUser.displayName.split(' ')[0]);
+  } catch(e) {
+    setSyncStatus('error', 'Sync hatası');
+    toast('Firebase yükleme hatası: ' + e.message);
+  }
+}
+
+async function pushToFirebase() {
+  if (!currentUser) return;
+  setSyncStatus('syncing', '...');
+  try {
+    await db.collection('users').doc(currentUser.uid).set(JSON.parse(JSON.stringify(S)));
+    setSyncStatus('synced', currentUser.displayName.split(' ')[0]);
+  } catch(e) {
+    setSyncStatus('error', 'Sync hatası');
+  }
+}
+
+function debouncedSync() {
+  clearTimeout(syncTimeout);
+  syncTimeout = setTimeout(() => { if (currentUser) pushToFirebase(); }, 1500);
+}
+
+function renderAll() {
+  updateStreak();
+  renderHeader();
+  renderToday();
+  renderWeek();
+  renderReport();
+  renderDeneme();
+  loadSettings();
+  showNewQuote();
+  checkBadges();
+  renderWeeklyReport();
+  loadTheme();
+  loadSoundPref();
+  loadAppName();
+}
+
+// ============================================================
+// STATE & STORAGE
+// ============================================================
+const STORAGE_KEY = 'yks_planner_v3';
+let S = loadState();
+
+function defaultState() {
+  return {
+    examDate: '2026-06-14',
+    dailyMin: 120,
+    // dayMins: override per weekday (0=Sun,1=Mon,...,6=Sat). null = use dailyMin
+    dayMins: { 0: null, 1: null, 2: null, 3: null, 4: null, 5: null, 6: null },
+    startDate: todayStr(),
+    speedPerPage: { mat: 10, fiz: 10, kim: 7, bio: 5 },
+    totalPages: { mat: 424, fiz: 368, kim: 280, bio: 256 },
+    completedPages: { mat: 0, fiz: 0, kim: 0, bio: 0 },
+    // schedule[dateStr] = [{ders, startPage, endPage, doneMin, isDone}]
+    schedule: {},
+    // dailyDone[dateStr] = true if fully done
+    dailyDone: {},
+    // streak
+    streak: 0,
+    lastStreakDate: null,
+    // deneme results
+    deneme: [],
+    // logs for report: {dateStr, ders, pages, minutes}
+    logs: [],
+    // completed sections from book
+    completedSections: {},
+    // goals: target nets per subject
+    goals: { mat: null, fiz: null, kim: null, bio: null },
+    // holidays: array of dateStr
+    holidays: []
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return Object.assign(defaultState(), JSON.parse(raw));
+  } catch(e) {}
+  return defaultState();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch(e) {}
+  debouncedSync();
+}
+
+function todayStr() {
+  return new Date().toISOString().slice(0,10);
+}
+
+function dateLabel(str) {
+  const d = new Date(str + 'T00:00:00');
+  return d.toLocaleDateString('tr-TR', { day:'numeric', month:'short', year:'numeric' });
+}
+
+// ============================================================
+// BOOK SECTIONS DATA (from table of contents images)
+// ============================================================
+const BOOK_SECTIONS = {
+  mat: [
+    // Bölüm 01
+    { id:'mat_01_1', bolum:'Bölüm 01', name:'Gerçel Sayılar - 1',           startPage:6,  endPage:27  },
+    { id:'mat_01_2', bolum:'Bölüm 01', name:'Gerçel Sayılar - 2',           startPage:28, endPage:41  },
+    { id:'mat_01_3', bolum:'Bölüm 01', name:'Faktöriyel Kavramı',           startPage:42, endPage:45  },
+    { id:'mat_01_4', bolum:'Bölüm 01', name:'Basamak Kavramı',              startPage:46, endPage:53  },
+    // Bölüm 02
+    { id:'mat_02_1', bolum:'Bölüm 02', name:'Görsel Zeka',                  startPage:54, endPage:63  },
+    { id:'mat_02_2', bolum:'Bölüm 02', name:'Sayısal - Sözel Mantık',       startPage:64, endPage:69  },
+    { id:'mat_02_3', bolum:'Bölüm 02', name:'Örüntülü Sayı Grupları',       startPage:70, endPage:81  },
+    // Bölüm 03
+    { id:'mat_03_1', bolum:'Bölüm 03', name:'I ve II Bilinmeyenli Denklemler', startPage:82, endPage:91 },
+    { id:'mat_03_2', bolum:'Bölüm 03', name:'I ve II Bilinmeyenli Eşitsizlikler', startPage:92, endPage:107 },
+    // Bölüm 04
+    { id:'mat_04_1', bolum:'Bölüm 04', name:'Mutlak Değer',                 startPage:108, endPage:121 },
+    // Bölüm 05
+    { id:'mat_05_1', bolum:'Bölüm 05', name:'Üslü Sayılar',                 startPage:122, endPage:139 },
+    { id:'mat_05_2', bolum:'Bölüm 05', name:'Köklü Sayılar',                startPage:140, endPage:157 },
+    // Bölüm 06
+    { id:'mat_06_1', bolum:'Bölüm 06', name:'Tanım ve Formül Kullanabilme', startPage:158, endPage:163 },
+    { id:'mat_06_2', bolum:'Bölüm 06', name:'Oran - Orantı',                startPage:164, endPage:177 },
+    { id:'mat_06_3', bolum:'Bölüm 06', name:'Çarpanlara Ayırma',            startPage:178, endPage:193 },
+    // Bölüm 07
+    { id:'mat_07_1', bolum:'Bölüm 07', name:'Sayı Problemleri',             startPage:194, endPage:223 },
+    { id:'mat_07_2', bolum:'Bölüm 07', name:'Kesir Problemleri',            startPage:224, endPage:235 },
+    { id:'mat_07_3', bolum:'Bölüm 07', name:'Yaş Problemleri',              startPage:236, endPage:253 },
+    // Bölüm 08
+    { id:'mat_08_1', bolum:'Bölüm 08', name:'Yüzde Problemleri',            startPage:254, endPage:271 },
+    { id:'mat_08_2', bolum:'Bölüm 08', name:'Karışım Problemleri',          startPage:272, endPage:283 },
+    // Bölüm 09
+    { id:'mat_09_1', bolum:'Bölüm 09', name:'Hız Problemleri',              startPage:284, endPage:299 },
+    { id:'mat_09_2', bolum:'Bölüm 09', name:'Grafik Yorumlama',             startPage:300, endPage:307 },
+    { id:'mat_09_3', bolum:'Bölüm 09', name:'Emek Problemleri',             startPage:308, endPage:317 },
+    // Bölüm 10
+    { id:'mat_10_1', bolum:'Bölüm 10', name:'Asal Çarpanlar',               startPage:318, endPage:323 },
+    { id:'mat_10_2', bolum:'Bölüm 10', name:'Bölme - Bölünebilme',          startPage:324, endPage:333 },
+    { id:'mat_10_3', bolum:'Bölüm 10', name:'EBOB - EKOK',                  startPage:334, endPage:345 },
+    // Bölüm 11
+    { id:'mat_11_1', bolum:'Bölüm 11', name:'Mantık',                       startPage:346, endPage:357 },
+    { id:'mat_11_2', bolum:'Bölüm 11', name:'Kümeler - Kartezyen Çarpım',   startPage:358, endPage:373 },
+    // Bölüm 12
+    { id:'mat_12_1', bolum:'Bölüm 12', name:'Fonksiyonlar',                 startPage:374, endPage:393 },
+    // Bölüm 13
+    { id:'mat_13_1', bolum:'Bölüm 13', name:'Sayma - Olasılık',             startPage:394, endPage:409 },
+    // Bölüm 14
+    { id:'mat_14_1', bolum:'Bölüm 14', name:'İkinci Dereceden Denklemler',  startPage:410, endPage:415 },
+    { id:'mat_14_2', bolum:'Bölüm 14', name:'Polinomlar',                   startPage:416, endPage:424 },
+  ],
+  fiz: [
+    { id:'fiz_01', bolum:'Fizik', name:'Fizik Bilimine Giriş',              startPage:6,   endPage:19  },
+    { id:'fiz_02', bolum:'Fizik', name:'Madde ve Özellikleri',              startPage:20,  endPage:43  },
+    { id:'fiz_03', bolum:'Fizik', name:'Hareket',                           startPage:44,  endPage:69  },
+    { id:'fiz_04', bolum:'Fizik', name:'Kuvvet',                            startPage:70,  endPage:99  },
+    { id:'fiz_05', bolum:'Fizik', name:'Enerji',                            startPage:100, endPage:129 },
+    { id:'fiz_06', bolum:'Fizik', name:'Isı ve Sıcaklık',                   startPage:130, endPage:161 },
+    { id:'fiz_07', bolum:'Fizik', name:'Elektrostatik',                     startPage:162, endPage:183 },
+    { id:'fiz_08', bolum:'Fizik', name:'Elektrik Akımı',                    startPage:184, endPage:211 },
+    { id:'fiz_09', bolum:'Fizik', name:'Manyetizma',                        startPage:212, endPage:225 },
+    { id:'fiz_10', bolum:'Fizik', name:'Basınç',                            startPage:226, endPage:251 },
+    { id:'fiz_11', bolum:'Fizik', name:'Kaldırma Kuvveti',                  startPage:252, endPage:273 },
+    { id:'fiz_12', bolum:'Fizik', name:'Yay Dalgaları',                     startPage:274, endPage:285 },
+    { id:'fiz_13', bolum:'Fizik', name:'Su Dalgaları',                      startPage:286, endPage:301 },
+    { id:'fiz_14', bolum:'Fizik', name:'Ses ve Deprem Dalgası',             startPage:302, endPage:315 },
+    { id:'fiz_15', bolum:'Fizik', name:'Işık Akısı - Aydınlanma - Gölge',  startPage:316, endPage:323 },
+    { id:'fiz_16', bolum:'Fizik', name:'Yansıma ve Düzlem Aynalar',        startPage:324, endPage:331 },
+    { id:'fiz_17', bolum:'Fizik', name:'Yansıma ve Küresel Aynalar',       startPage:332, endPage:345 },
+    { id:'fiz_18', bolum:'Fizik', name:'Işığın Kırılması',                  startPage:346, endPage:355 },
+    { id:'fiz_19', bolum:'Fizik', name:'Mercekler',                         startPage:356, endPage:368 },
+  ],
+  kim: [
+    { id:'kim_01', bolum:'Ünite 01 - Kimya Bilimi',        name:'Simyadan Kimyaya',                          startPage:6,   endPage:9   },
+    { id:'kim_02', bolum:'Ünite 01 - Kimya Bilimi',        name:'Kimya Disiplinleri ve Kimyacıların Çalışma Alanları', startPage:10, endPage:13 },
+    { id:'kim_03', bolum:'Ünite 01 - Kimya Bilimi',        name:'Kimyanın Sembolik Dili',                    startPage:14,  endPage:19  },
+    { id:'kim_04', bolum:'Ünite 01 - Kimya Bilimi',        name:'Kimya Uygulamalarında İş Sağlığı ve Güvenliği', startPage:20, endPage:35 },
+    { id:'kim_05', bolum:'Ünite 02 - Atom ve Periyodik Sistem', name:'Atom Modelleri',                       startPage:36,  endPage:39  },
+    { id:'kim_06', bolum:'Ünite 02 - Atom ve Periyodik Sistem', name:'Atomun Yapısı',                        startPage:40,  endPage:45  },
+    { id:'kim_07', bolum:'Ünite 02 - Atom ve Periyodik Sistem', name:'Periyodik Sistem',                     startPage:46,  endPage:51  },
+    { id:'kim_08', bolum:'Ünite 02 - Atom ve Periyodik Sistem', name:'Periyodik Özellikler',                 startPage:52,  endPage:71  },
+    { id:'kim_09', bolum:'Ünite 03 - Kimyasal Türler Arası Etkileşimler', name:'Kimyasal Türler Arası Etkileşimlerin Sınıflandırılması', startPage:72, endPage:73 },
+    { id:'kim_10', bolum:'Ünite 03 - Kimyasal Türler Arası Etkileşimler', name:'Güçlü Etkileşimler',         startPage:74,  endPage:85  },
+    { id:'kim_11', bolum:'Ünite 03 - Kimyasal Türler Arası Etkileşimler', name:'Zayıf Etkileşimler',         startPage:86,  endPage:91  },
+    { id:'kim_12', bolum:'Ünite 03 - Kimyasal Türler Arası Etkileşimler', name:'Fiziksel ve Kimyasal Değişimler', startPage:92, endPage:109 },
+    { id:'kim_13', bolum:'Ünite 04 - Maddenin Halleri',    name:'Maddenin Fiziksel Halleri',                 startPage:110, endPage:111 },
+    { id:'kim_14', bolum:'Ünite 04 - Maddenin Halleri',    name:'Katılar',                                   startPage:112, endPage:113 },
+    { id:'kim_15', bolum:'Ünite 04 - Maddenin Halleri',    name:'Sıvılar',                                   startPage:114, endPage:119 },
+    { id:'kim_16', bolum:'Ünite 04 - Maddenin Halleri',    name:'Gazlar',                                    startPage:120, endPage:121 },
+    { id:'kim_17', bolum:'Ünite 04 - Maddenin Halleri',    name:'Hal Değişimi',                              startPage:122, endPage:123 },
+    { id:'kim_18', bolum:'Ünite 04 - Maddenin Halleri',    name:'Hal Değişimi Grafiği',                      startPage:124, endPage:139 },
+    { id:'kim_19', bolum:'Ünite 05 - Doğa ve Kimya',       name:'Su ve Hayat',                               startPage:140, endPage:143 },
+    { id:'kim_20', bolum:'Ünite 05 - Doğa ve Kimya',       name:'Çevre Kimyası',                             startPage:144, endPage:155 },
+    { id:'kim_21', bolum:'Ünite 06 - Kimyanın Temel Kanunları', name:'Kimyanın Temel Kanunları',              startPage:156, endPage:161 },
+    { id:'kim_22', bolum:'Ünite 06 - Kimyanın Temel Kanunları', name:'Mol Kavramı',                          startPage:162, endPage:167 },
+    { id:'kim_23', bolum:'Ünite 06 - Kimyanın Temel Kanunları', name:'Kimyasal Tepkimeler ve Denklemler',    startPage:168, endPage:173 },
+    { id:'kim_24', bolum:'Ünite 06 - Kimyanın Temel Kanunları', name:'Kimyasal Tepkimelerde Hesaplamalar',   startPage:174, endPage:195 },
+    { id:'kim_25', bolum:'Ünite 07 - Karışımlar',           name:'Karışımların Sınıflandırılması',           startPage:196, endPage:199 },
+    { id:'kim_26', bolum:'Ünite 07 - Karışımlar',           name:'Çözünme Süreci',                           startPage:200, endPage:201 },
+    { id:'kim_27', bolum:'Ünite 07 - Karışımlar',           name:'Derişim Birimleri',                        startPage:202, endPage:207 },
+    { id:'kim_28', bolum:'Ünite 07 - Karışımlar',           name:'Koligatif Özellikler',                     startPage:208, endPage:211 },
+    { id:'kim_29', bolum:'Ünite 07 - Karışımlar',           name:'Ayırma ve Saflaştırma Teknikleri',         startPage:212, endPage:231 },
+    { id:'kim_30', bolum:'Ünite 08 - Asitler, Bazlar ve Tuzlar', name:'Asitler ve Bazlar',                   startPage:232, endPage:237 },
+    { id:'kim_31', bolum:'Ünite 08 - Asitler, Bazlar ve Tuzlar', name:'Asitlerin ve Bazların Tepkimeleri',   startPage:238, endPage:243 },
+    { id:'kim_32', bolum:'Ünite 08 - Asitler, Bazlar ve Tuzlar', name:'Hayatımızda Asitler ve Bazlar',       startPage:244, endPage:247 },
+    { id:'kim_33', bolum:'Ünite 08 - Asitler, Bazlar ve Tuzlar', name:'Tuzlar',                              startPage:248, endPage:263 },
+    { id:'kim_34', bolum:'Ünite 09 - Kimya Her Yerde',      name:'Yaygın Günlük Hayat Kimyasalları',         startPage:264, endPage:269 },
+    { id:'kim_35', bolum:'Ünite 09 - Kimya Her Yerde',      name:'Gıdalar',                                  startPage:270, endPage:280 },
+  ],
+  bio: [
+    { id:'bio_01', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Canlıların Ortak Özellikleri ve Grafik Yorumlama', startPage:9,   endPage:18  },
+    { id:'bio_02', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Bilimsel Yöntem',                         startPage:19,  endPage:22  },
+    { id:'bio_03', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'İnorganik Maddeler',                      startPage:23,  endPage:28  },
+    { id:'bio_04', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Organik Maddelere Giriş ve Karbonhidratlar', startPage:29, endPage:30 },
+    { id:'bio_05', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Karbonhidratlar',                         startPage:31,  endPage:34  },
+    { id:'bio_06', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Lipitler',                                startPage:35,  endPage:38  },
+    { id:'bio_07', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Proteinler',                              startPage:39,  endPage:42  },
+    { id:'bio_08', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Karbonhidratlar, Lipit ve Proteinler',    startPage:43,  endPage:44  },
+    { id:'bio_09', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Enzimler',                               startPage:45,  endPage:52  },
+    { id:'bio_10', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Vitaminler, Nükleik Asitler, ATP ve Hormonlar', startPage:53, endPage:58 },
+    { id:'bio_11', bolum:'Ünite 1 - Yaşam Bilimi Biyoloji', name:'Ünite Değerlendirme',                    startPage:59,  endPage:70  },
+    { id:'bio_12', bolum:'Ünite 2 - Hücre',                  name:'Hücre Teorisine Giriş ve Hücre Zarının Yapısı', startPage:71, endPage:72 },
+    { id:'bio_13', bolum:'Ünite 2 - Hücre',                  name:'Difüzyon ve Osmoz',                      startPage:73,  endPage:76  },
+    { id:'bio_14', bolum:'Ünite 2 - Hücre',                  name:'Aktif Taşıma, Endositoz ve Ekzositoz',   startPage:77,  endPage:78  },
+    { id:'bio_15', bolum:'Ünite 2 - Hücre',                  name:'Difüzyon, Osmoz, Aktif Taşıma, Endositoz ve Ekzositoz', startPage:79, endPage:82 },
+    { id:'bio_16', bolum:'Ünite 2 - Hücre',                  name:'Sitoplazma, Ribozom ve Endoplazmik Retikulum', startPage:83, endPage:86 },
+    { id:'bio_17', bolum:'Ünite 2 - Hücre',                  name:'Golgi Aygıtı, Koful ve Lizozom',         startPage:87,  endPage:88  },
+    { id:'bio_18', bolum:'Ünite 2 - Hücre',                  name:'Sentrozom, Mitokondri ve Plastitler',    startPage:89,  endPage:92  },
+    { id:'bio_19', bolum:'Ünite 2 - Hücre',                  name:'Çekirdek, Hücre İskeleti, Hücre Çeperi ve Hücrelerin Karşılaştırılması', startPage:93, endPage:94 },
+    { id:'bio_20', bolum:'Ünite 2 - Hücre',                  name:'Ünite Değerlendirme',                    startPage:95,  endPage:112 },
+    { id:'bio_21', bolum:'Ünite 3 - Canlılar Dünyası',       name:'Canlıların Çeşitliliği ve Sınıflandırılması', startPage:113, endPage:118 },
+    { id:'bio_22', bolum:'Ünite 3 - Canlılar Dünyası',       name:'Bakteriler ve Arkeler Alemi',             startPage:119, endPage:124 },
+    { id:'bio_23', bolum:'Ünite 3 - Canlılar Dünyası',       name:'Bakteri, Arke ve Protista Alemi',         startPage:125, endPage:128 },
+    { id:'bio_24', bolum:'Ünite 3 - Canlılar Dünyası',       name:'Protista, Bitki ve Mantarlar Alemi',      startPage:129, endPage:132 },
+    { id:'bio_25', bolum:'Ünite 3 - Canlılar Dünyası',       name:'Hayvanlar Alemi',                         startPage:133, endPage:136 },
+    { id:'bio_26', bolum:'Ünite 3 - Canlılar Dünyası',       name:'Virüsler',                                startPage:137, endPage:140 },
+    { id:'bio_27', bolum:'Ünite 3 - Canlılar Dünyası',       name:'Ünite Değerlendirme',                     startPage:141, endPage:150 },
+    { id:'bio_28', bolum:'Ünite 4 - Hücre Bölünmeleri',      name:'Mitoz Bölünme',                           startPage:151, endPage:160 },
+    { id:'bio_29', bolum:'Ünite 4 - Hücre Bölünmeleri',      name:'Eşeysiz Üreme',                           startPage:161, endPage:166 },
+    { id:'bio_30', bolum:'Ünite 4 - Hücre Bölünmeleri',      name:'Mayoz Bölünme',                           startPage:167, endPage:174 },
+    { id:'bio_31', bolum:'Ünite 4 - Hücre Bölünmeleri',      name:'Eşeyli Üreme',                            startPage:175, endPage:178 },
+    { id:'bio_32', bolum:'Ünite 4 - Hücre Bölünmeleri',      name:'Ünite Değerlendirme',                     startPage:179, endPage:192 },
+    { id:'bio_33', bolum:'Ünite 5 - Kalıtımın Genel İlkeleri', name:'Kalıtıma Giriş ve Gamet Oluşumu',       startPage:193, endPage:196 },
+    { id:'bio_34', bolum:'Ünite 5 - Kalıtımın Genel İlkeleri', name:'Mendel Genetiği ve Çaprazlamalar',      startPage:197, endPage:202 },
+    { id:'bio_35', bolum:'Ünite 5 - Kalıtımın Genel İlkeleri', name:'Kontrol Çaprazlaması, Eş Baskınlık, Çok Alellik ve Kan Grupları', startPage:203, endPage:206 },
+    { id:'bio_36', bolum:'Ünite 5 - Kalıtımın Genel İlkeleri', name:'Kan Grupları',                          startPage:207, endPage:210 },
+    { id:'bio_37', bolum:'Ünite 5 - Kalıtımın Genel İlkeleri', name:'Eşeye Bağlı Kalıtım ve Soyağaçları',   startPage:211, endPage:218 },
+    { id:'bio_38', bolum:'Ünite 5 - Kalıtımın Genel İlkeleri', name:'Mitokondriyal Kalıtım, Modifikasyon ve Mutasyon Kavramları', startPage:219, endPage:220 },
+    { id:'bio_39', bolum:'Ünite 5 - Kalıtımın Genel İlkeleri', name:'Ünite Değerlendirme',                   startPage:221, endPage:232 },
+    { id:'bio_40', bolum:'Ünite 6 - Ekosistem Ekolojisi',    name:'Ekosistem Ekolojisi',                     startPage:233, endPage:240 },
+    { id:'bio_41', bolum:'Ünite 6 - Ekosistem Ekolojisi',    name:'Güncel Çevre Sorunları, Doğal Kaynaklar ve Biyolojik Çeşitliliğin Korunması', startPage:241, endPage:246 },
+    { id:'bio_42', bolum:'Ünite 6 - Ekosistem Ekolojisi',    name:'Bölüm Değerlendirme',                     startPage:247, endPage:256 },
+  ],
+};
+
+let testFilter = 'all';
+
+function filterTests(f) {
+  testFilter = f;
+  document.querySelectorAll('[id^="tf-"]').forEach(el => el.classList.remove('active-filter'));
+  const el = document.getElementById('tf-' + f);
+  if (el) { el.style.background = 'var(--accent)'; el.style.color = '#fff'; }
+  // Reset others
+  ['all','mat','fiz','kim','bio'].filter(x=>x!==f).forEach(x => {
+    const e = document.getElementById('tf-' + x);
+    if (!e) return;
+    e.style.background = '';
+    if (x === 'all') { e.style.color = ''; }
+    else {
+      const colors = { mat:'var(--mat)', fiz:'var(--fiz)', kim:'var(--kim)', bio:'var(--bio)' };
+      e.style.color = colors[x];
+    }
+  });
+  renderTests();
+}
+
+function renderTests() {
+  const cont = document.getElementById('testsContent');
+  if (!S.completedSections) S.completedSections = {};
+
+  const subjectsToShow = testFilter === 'all' ? SUBJECTS : SUBJECTS.filter(s => s.key === testFilter);
+  let html = '';
+
+  for (const sub of subjectsToShow) {
+    const sections = BOOK_SECTIONS[sub.key];
+    const total = sections.length;
+    const done = sections.filter(s => S.completedSections[s.id]).length;
+    const pct = total > 0 ? Math.round((done/total)*100) : 0;
+
+    html += `<div style="margin-bottom:20px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span style="font-size:1.1rem">${sub.emoji}</span>
+        <span style="font-weight:800;font-size:1rem;">${sub.name}</span>
+        <span style="font-size:.75rem;color:var(--muted);margin-left:auto">${done}/${total} bölüm</span>
+        <span style="font-size:.75rem;font-weight:700;color:${sub.color}">${pct}%</span>
+      </div>
+      <div class="prog-bar-bg" style="margin-bottom:10px;">
+        <div class="prog-bar" style="width:${pct}%;background:${sub.color}"></div>
+      </div>`;
+
+    // Group by bolum
+    const groups = {};
+    for (const sec of sections) {
+      if (!groups[sec.bolum]) groups[sec.bolum] = [];
+      groups[sec.bolum].push(sec);
+    }
+
+    for (const [bolumName, secs] of Object.entries(groups)) {
+      const allDone = secs.every(s => S.completedSections[s.id]);
+      html += `<div style="margin-bottom:6px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;padding-left:4px;">
+          <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;flex:1;">${bolumName}</div>
+          <button onclick="bulkToggleGroup('${sub.key}','${bolumName.replace(/'/g,"\\'")}',${!allDone})"
+            style="font-size:.65rem;padding:2px 8px;background:${allDone?'var(--surface3)':'var(--surface2)'};border:1px solid var(--border);border-radius:5px;color:var(--muted);cursor:pointer;">
+            ${allDone ? '↩ Geri al' : '✓ Tümünü yap'}
+          </button>
+        </div>`;
+      for (const sec of secs) {
+        const isDone = !!S.completedSections[sec.id];
+        html += `
+        <div onclick="toggleSection('${sec.id}','${sub.key}')" style="
+          display:flex;align-items:center;gap:10px;
+          padding:9px 12px;margin-bottom:3px;
+          background:var(--surface);border:1px solid ${isDone ? sub.color : 'var(--border)'};
+          border-radius:9px;cursor:pointer;transition:border-color .15s;
+          opacity:${isDone ? '0.6' : '1'};
+        ">
+          <div style="width:16px;height:16px;border-radius:4px;border:2px solid ${isDone ? sub.color : 'var(--border)'};
+            background:${isDone ? sub.color : 'transparent'};flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;">
+            ${isDone ? '✓' : ''}
+          </div>
+          <span style="flex:1;font-size:.82rem;font-weight:${isDone?'400':'600'};${isDone?'text-decoration:line-through;':''}">${sec.name}</span>
+          <span style="font-size:.7rem;color:var(--muted);font-family:'Space Mono',monospace;">sf.${sec.startPage}–${sec.endPage}</span>
+        </div>`;
+      }
+      html += `</div>`;
+    }
+    html += `</div><hr class="divider">`;
+  }
+
+  cont.innerHTML = html;
+}
+
+function toggleSection(secId, subKey) {
+  if (!S.completedSections) S.completedSections = {};
+  if (!S.sectionDoneDates) S.sectionDoneDates = {};
+  S.completedSections[secId] = !S.completedSections[secId];
+  if (S.completedSections[secId]) {
+    S.sectionDoneDates[secId] = todayStr();
+  } else {
+    delete S.sectionDoneDates[secId];
+    if (S.reviewLog) delete S.reviewLog[secId];
+  }
+
+  // Recalculate completedPages for this subject based on checked sections
+  const sections = BOOK_SECTIONS[subKey];
+  let maxDonePage = 0;
+  // Find the last consecutive done page from start
+  // Strategy: take highest endPage among all done sections
+  for (const sec of sections) {
+    if (S.completedSections[sec.id]) {
+      maxDonePage = Math.max(maxDonePage, sec.endPage);
+    }
+  }
+  S.completedPages[subKey] = maxDonePage;
+
+  // Regenerate future schedule
+  const today = todayStr();
+  for (const ds of Object.keys(S.schedule)) {
+    if (ds >= today) delete S.schedule[ds];
+  }
+  ensureScheduleForWeek();
+  saveState();
+  renderTests();
+  renderHeader();
+  renderToday();
+  toast(S.completedSections[secId] ? '✅ Yapıldı olarak işaretlendi' : '↩ Geri alındı');
+}
+
+
+// ============================================================
+// SUBJECTS
+// ============================================================
+const SUBJECTS = [
+  { key: 'mat', name: 'Matematik', emoji: '📐', color: 'var(--mat)' },
+  { key: 'fiz', name: 'Fizik',     emoji: '⚡', color: 'var(--fiz)' },
+  { key: 'kim', name: 'Kimya',     emoji: '🧪', color: 'var(--kim)' },
+  { key: 'bio', name: 'Biyoloji',  emoji: '🧬', color: 'var(--bio)' },
+];
+
+function minsPerPage(key) { return S.speedPerPage[key]; }
+
+function totalMinsForSubject(key) {
+  return S.totalPages[key] * minsPerPage(key);
+}
+
+function minsPerSubjectPerDay(dailyBudget) {
+  // Dynamic: proportional to remaining workload, equal daily budget split across 4 subjects
+  // Each day: split dailyBudget proportionally among subjects by remaining mins
+  // But each subject gets at least some time, and max 60 mins at a stretch
+  const remaining = {};
+  let totalRemaining = 0;
+  for (const s of SUBJECTS) {
+    const donePages = S.completedPages[s.key] || 0;
+    const leftPages = Math.max(0, S.totalPages[s.key] - donePages);
+    remaining[s.key] = leftPages * minsPerPage(s.key);
+    totalRemaining += remaining[s.key];
+  }
+  if (totalRemaining === 0) return { mat:0, fiz:0, kim:0, bio:0 };
+  const result = {};
+  for (const s of SUBJECTS) {
+    result[s.key] = totalRemaining > 0
+      ? Math.max(1, Math.round((remaining[s.key] / totalRemaining) * dailyBudget))
+      : 0;
+  }
+  // normalize to dailyBudget
+  let sum = Object.values(result).reduce((a,b)=>a+b,0);
+  if (sum !== dailyBudget && sum > 0) {
+    const keys = SUBJECTS.map(s=>s.key);
+    let diff = dailyBudget - sum;
+    result[keys[0]] += diff;
+  }
+  return result;
+}
+
+function getDailyBudget(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  const dow = d.getDay(); // 0=Sun
+  const override = S.dayMins && S.dayMins[dow];
+  return (override && override > 0) ? override : S.dailyMin;
+}
+
+function generateSchedule(fromDate, days) {
+  const curPage = { ...S.completedPages };
+  for (let i = 0; i < days; i++) {
+    const d = new Date(fromDate + 'T00:00:00');
+    d.setDate(d.getDate() + i);
+    const ds = d.toISOString().slice(0,10);
+    if (S.schedule[ds]) continue;
+    // Skip holidays
+    if (S.holidays && S.holidays.includes(ds)) {
+      S.schedule[ds] = [];
+      continue;
+    }
+    const budget = getDailyBudget(ds);
+    const alloc = minsPerSubjectPerDay(budget);
+    const blocks = [];
+    for (const s of SUBJECTS) {
+      let mins = alloc[s.key];
+      if (!mins || mins <= 0) continue;
+      const startP = (curPage[s.key] || 0) + 1;
+      const pagesCount = Math.max(1, Math.round(mins / minsPerPage(s.key)));
+      const endP = Math.min(S.totalPages[s.key], startP + pagesCount - 1);
+      if (startP > S.totalPages[s.key]) continue;
+      const actualMins = (endP - startP + 1) * minsPerPage(s.key);
+      blocks.push({
+        ders: s.key,
+        startPage: startP,
+        endPage: endP,
+        doneMin: 0,
+        isDone: false,
+        plannedMin: actualMins
+      });
+      curPage[s.key] = endP;
+    }
+    S.schedule[ds] = blocks;
+  }
+}
+
+function ensureScheduleForWeek() {
+  // Make sure we have schedule for next 14 days
+  const today = new Date();
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(today);
+    d.setDate(d.getDate() + i);
+    const ds = d.toISOString().slice(0,10);
+    if (!S.schedule[ds]) {
+      generateSchedule(ds, 1);
+    }
+  }
+  saveState();
+}
+
+function regenerateWeek() {
+  // Clear future schedule and regenerate
+  const today = todayStr();
+  for (const ds of Object.keys(S.schedule)) {
+    if (ds >= today) delete S.schedule[ds];
+  }
+  ensureScheduleForWeek();
+  renderWeek();
+  toast('Program yeniden oluşturuldu!');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function renderHeader() {
+  document.getElementById('todayLabel').textContent = dateLabel(todayStr());
+  // Calculate days until program ends:
+  // Total remaining minutes across all subjects / average daily budget
+  let totalRemainingMins = 0;
+  for (const s of SUBJECTS) {
+    const donePages = S.completedPages[s.key] || 0;
+    const leftPages = Math.max(0, S.totalPages[s.key] - donePages);
+    totalRemainingMins += leftPages * S.speedPerPage[s.key];
+  }
+  // Average daily budget across all 7 weekdays
+  let weekTotal = 0;
+  for (let d = 0; d <= 6; d++) {
+    const override = S.dayMins && S.dayMins[d];
+    weekTotal += (override && override > 0) ? override : S.dailyMin;
+  }
+  const avgDailyBudget = weekTotal / 7;
+  const daysLeft = avgDailyBudget > 0 ? Math.ceil(totalRemainingMins / avgDailyBudget) : '—';
+  document.getElementById('daysLeft').textContent = daysLeft;
+}
+
+function updateStreak() {
+  const today = todayStr();
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+  const yd = yesterday.toISOString().slice(0,10);
+  if (S.lastStreakDate === today) return; // already updated today
+  if (S.dailyDone[today]) {
+    if (S.lastStreakDate === yd || S.lastStreakDate === null) {
+      S.streak = (S.streak || 0) + 1;
+    } else if (S.lastStreakDate !== today) {
+      S.streak = 1;
+    }
+    S.lastStreakDate = today;
+  } else if (S.lastStreakDate && S.lastStreakDate < yd) {
+    // missed a day
+    S.streak = 0;
+  }
+  document.getElementById('streakNum').textContent = S.streak;
+  document.getElementById('streakSub').textContent =
+    S.dailyDone[today] ? '✅ Bugün tamamlandı!' : 'Bugün çalıştın mı?';
+  saveState();
+}
+
+// ============================================================
+// TODAY TAB
+// ============================================================
+function renderToday() {
+  const today = todayStr();
+  const blocks = S.schedule[today] || [];
+  const cont = document.getElementById('todayContent');
+  document.getElementById('todayTitle').textContent = `Bugünün Programı — ${dateLabel(today)}`;
+  
+  if (blocks.length === 0) {
+    cont.innerHTML = '<div class="empty">Bugün için program bulunamadı. Ayarlar\'dan süre belirleyip yeniden oluşturabilirsin.</div>';
+    document.getElementById('todayTotalMin').textContent = '0';
+    return;
+  }
+
+  let totalMin = 0;
+  blocks.forEach(b => totalMin += b.plannedMin || 0);
+  document.getElementById('todayTotalMin').textContent = totalMin;
+
+  let html = '';
+  blocks.forEach((b, i) => {
+    const sub = SUBJECTS.find(s => s.key === b.ders);
+    const isDone = b.isDone;
+    html += `
+    <div class="lesson-block ${isDone?'done':''}" style="--lc:${sub.color}">
+      <div class="lesson-top">
+        <div class="lesson-dot"></div>
+        <div class="lesson-name">${sub.emoji} ${sub.name}</div>
+        <div class="lesson-pages mono">sf. ${b.startPage}–${b.endPage}</div>
+        <div class="lesson-time mono">${b.plannedMin} dk</div>
+      </div>
+      <div class="lesson-actions">
+        <button class="check-btn ${isDone?'done-btn':''}" onclick="toggleDone('${today}',${i})">
+          ${isDone ? '✅ Tamamlandı' : 'Tamamla'}
+        </button>
+        <input type="number" class="time-input" placeholder="Süre (dk)" 
+          value="${b.doneMin || ''}"
+          onchange="setDoneMin('${today}',${i},this.value)"
+          title="Gerçek çalışma süresi (dk)">
+        <span style="font-size:0.7rem;color:var(--muted);align-self:center;">dk (gerçek)</span>
+      </div>
+    </div>`;
+  });
+
+  // Check if all done
+  const allDone = blocks.every(b => b.isDone);
+  if (allDone) {
+    html += `<div style="text-align:center;padding:20px;color:var(--accent3);font-weight:800;font-size:1.1rem;">🎉 Bugün tamamlandı!</div>`;
+  }
+
+  cont.innerHTML = html;
+}
+
+function toggleDone(dateStr, idx) {
+  const blocks = S.schedule[dateStr];
+  if (!blocks || !blocks[idx]) return;
+  blocks[idx].isDone = !blocks[idx].isDone;
+  // Check if all done
+  const allDone = blocks.every(b => b.isDone);
+  if (allDone) {
+    S.dailyDone[dateStr] = true;
+    S.completedPages[blocks[idx].ders] = blocks[idx].endPage;
+    updateStreak();
+    launchConfetti();
+    playDoneSound();
+    toast('🎉 Bugün tamamlandı!');
+  } else {
+    delete S.dailyDone[dateStr];
+  }
+  // Sync completedPages more accurately
+  if (blocks[idx].isDone) {
+    const key = blocks[idx].ders;
+    if ((S.completedPages[key] || 0) < blocks[idx].endPage) {
+      S.completedPages[key] = blocks[idx].endPage;
+    }
+  }
+  saveState();
+  renderToday();
+  renderWeek();
+  checkBadges();
+}
+
+function setDoneMin(dateStr, idx, val) {
+  const blocks = S.schedule[dateStr];
+  if (!blocks || !blocks[idx]) return;
+  blocks[idx].doneMin = parseInt(val) || 0;
+  saveState();
+}
+
+// ============================================================
+// WEEKLY TAB
+// ============================================================
+function renderWeek() {
+  const grid = document.getElementById('weekGrid');
+  const today = todayStr();
+  const days = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - d.getDay() + 1 + i); // Mon-Sun
+    const ds = d.toISOString().slice(0,10);
+    const isToday = ds === today;
+    const isPast = ds < today;
+    const isDone = S.dailyDone[ds];
+    const blocks = S.schedule[ds] || [];
+    const dotsHtml = SUBJECTS.map(s => {
+      const bl = blocks.find(b => b.ders === s.key);
+      return bl ? `<div class="day-dot" style="background:${s.color}"></div>` : '';
+    }).join('');
+    html += `
+    <div class="day-card ${isToday?'today-card':''} ${isPast?'past-card':''}" onclick="showDayDetail('${ds}')">
+      <div class="day-name">${days[i]}</div>
+      <div class="day-num">${d.getDate()}</div>
+      <div class="day-dots">${dotsHtml}</div>
+      <div class="day-check">${isDone ? '✅' : (isPast ? '❌' : '')}</div>
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function showDayDetail(ds) {
+  const blocks = S.schedule[ds] || [];
+  const modal = document.getElementById('dayModal');
+  document.getElementById('modalTitle').textContent = dateLabel(ds);
+  let html = '';
+  if (blocks.length === 0) {
+    html = '<div class="empty">Bu gün için program yok.</div>';
+  } else {
+    let total = 0;
+    blocks.forEach(b => {
+      const sub = SUBJECTS.find(s => s.key === b.ders);
+      total += b.plannedMin || 0;
+      html += `<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span>${sub.emoji}</span>
+        <span style="flex:1;font-size:.85rem;font-weight:600">${sub.name}</span>
+        <span class="mono" style="font-size:.8rem;color:var(--muted)">sf. ${b.startPage}–${b.endPage}</span>
+        <span class="mono" style="font-size:.78rem;color:var(--muted)">${b.plannedMin}dk</span>
+        <span>${b.isDone ? '✅' : '⬜'}</span>
+      </div>`;
+    });
+    html += `<div style="text-align:right;padding-top:8px;font-size:.8rem;color:var(--muted)">Toplam: <strong>${total} dk</strong></div>`;
+  }
+  document.getElementById('modalContent').innerHTML = html;
+  modal.style.display = 'flex';
+}
+
+function closeDayModal(e) {
+  if (e.target.id === 'dayModal') document.getElementById('dayModal').style.display = 'none';
+}
+
+// ============================================================
+// REPORT TAB
+// ============================================================
+function renderReport() {
+  // Stats
+  const today = todayStr();
+  let totalStudied = 0;
+  let daysStudied = 0;
+  Object.entries(S.dailyDone).forEach(([d, done]) => {
+    if (done && d <= today) {
+      daysStudied++;
+      const blocks = S.schedule[d] || [];
+      blocks.forEach(b => totalStudied += b.doneMin || b.plannedMin || 0);
+    }
+  });
+  const avgPerDay = daysStudied > 0 ? Math.round(totalStudied / daysStudied) : 0;
+  const totalPages = Object.values(S.completedPages).reduce((a,b)=>a+b,0);
+
+  renderWeeklyReport();
+
+  document.getElementById('reportGrid').innerHTML = `
+    <div class="stat-card"><div class="val mono">${daysStudied}</div><div class="lbl">Çalışılan Gün</div></div>
+    <div class="stat-card"><div class="val mono">${S.streak}</div><div class="lbl">🔥 Güncel Streak</div></div>
+    <div class="stat-card"><div class="val mono">${Math.round(totalStudied/60)}s ${totalStudied%60}dk</div><div class="lbl">Toplam Süre</div></div>
+    <div class="stat-card"><div class="val mono">${avgPerDay}dk</div><div class="lbl">Günlük Ortalama</div></div>
+  `;
+
+  // Progress bars
+  let pbHtml = '';
+  SUBJECTS.forEach(s => {
+    const done = S.completedPages[s.key] || 0;
+    const total = S.totalPages[s.key];
+    const pct = total > 0 ? Math.round((done/total)*100) : 0;
+    pbHtml += `
+    <div class="prog-item">
+      <div class="prog-header">
+        <span>${s.emoji} ${s.name}</span>
+        <span class="mono">${done} / ${total} sayfa (${pct}%)</span>
+      </div>
+      <div class="prog-bar-bg">
+        <div class="prog-bar" style="width:${pct}%;background:${s.color}"></div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('progressBars').innerHTML = pbHtml;
+
+  // Goal tracker
+  renderGoalTracker();
+
+  // Question estimate
+  renderQuestionEstimate();
+
+  // Pie chart
+  setTimeout(() => drawPieChart(), 50);
+
+  // Weak topics
+  renderWeakTopics();
+
+  // Month select
+  const months = new Set();
+  Object.keys(S.schedule).forEach(ds => months.add(ds.slice(0,7)));
+  const sel = document.getElementById('monthSelect');
+  const cur = sel.value;
+  sel.innerHTML = [...months].sort().reverse().map(m => `<option value="${m}">${m}</option>`).join('');
+  if (cur) sel.value = cur;
+  renderMonthReport();
+}
+
+function renderMonthReport() {
+  const month = document.getElementById('monthSelect').value;
+  if (!month) { document.getElementById('monthReport').innerHTML = ''; return; }
+  let totalMin = 0; let days = 0;
+  const perSubject = { mat:0, fiz:0, kim:0, bio:0 };
+  Object.entries(S.schedule).forEach(([ds, blocks]) => {
+    if (!ds.startsWith(month)) return;
+    if (!S.dailyDone[ds]) return;
+    days++;
+    blocks.forEach(b => {
+      const m = b.doneMin || b.plannedMin || 0;
+      totalMin += m;
+      perSubject[b.ders] = (perSubject[b.ders] || 0) + m;
+    });
+  });
+  let html = `<div class="report-grid">
+    <div class="stat-card"><div class="val mono">${days}</div><div class="lbl">Tamamlanan Gün</div></div>
+    <div class="stat-card"><div class="val mono">${Math.round(totalMin/60)}s${totalMin%60}dk</div><div class="lbl">Toplam Süre</div></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">`;
+  SUBJECTS.forEach(s => {
+    const m = perSubject[s.key] || 0;
+    html += `<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:.8rem;">
+      ${s.emoji} ${s.name}: <strong>${m}dk</strong></div>`;
+  });
+  html += '</div>';
+  document.getElementById('monthReport').innerHTML = html;
+}
+
+// ============================================================
+// DENEME TAB
+// ============================================================
+function renderDeneme() {
+  const today = todayStr();
+  document.getElementById('deneDate').value = today;
+  const cont = document.getElementById('deneTable');
+  if (!S.deneme || S.deneme.length === 0) {
+    cont.innerHTML = '<div class="empty">Henüz deneme eklenmedi.</div>'; return;
+  }
+  const sorted = [...S.deneme].sort((a,b) => b.date.localeCompare(a.date));
+  let html = `<table class="deneme-table">
+    <thead><tr><th>Tarih</th><th>Mat</th><th>Fiz</th><th>Kim</th><th>Bio</th><th>Toplam</th><th>Δ</th><th></th></tr></thead><tbody>`;
+  sorted.forEach((d, i) => {
+    const total = (+d.mat||0)+(+d.fiz||0)+(+d.kim||0)+(+d.bio||0);
+    const prev = sorted[i+1];
+    let change = '';
+    if (prev) {
+      const prevTotal = (+prev.mat||0)+(+prev.fiz||0)+(+prev.kim||0)+(+prev.bio||0);
+      const diff = (total - prevTotal).toFixed(2);
+      const cls = diff > 0 ? 'net-up' : diff < 0 ? 'net-down' : '';
+      change = `<span class="net-change ${cls}">${diff > 0 ? '+' : ''}${diff}</span>`;
+    }
+    html += `<tr>
+      <td class="mono">${d.date}</td>
+      <td>${d.mat}</td><td>${d.fiz}</td><td>${d.kim}</td><td>${d.bio}</td>
+      <td><strong>${total.toFixed(2)}</strong></td>
+      <td>${change}</td>
+      <td><button class="btn sm danger" onclick="removeDeneme(${i})">✕</button></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  cont.innerHTML = html;
+}
+
+function addDeneme() {
+  const d = {
+    date: document.getElementById('deneDate').value,
+    mat: parseFloat(document.getElementById('deneM').value) || 0,
+    fiz: parseFloat(document.getElementById('deneF').value) || 0,
+    kim: parseFloat(document.getElementById('deneK').value) || 0,
+    bio: parseFloat(document.getElementById('deneB').value) || 0,
+  };
+  if (!d.date) { toast('Tarih gir!'); return; }
+  S.deneme.push(d);
+  S.deneme.sort((a,b) => a.date.localeCompare(b.date));
+  saveState();
+  renderDeneme();
+  toast('Deneme eklendi!');
+  checkBadges();
+  ['M','F','K','B'].forEach(x => document.getElementById('dene'+x).value = '');
+}
+
+function removeDeneme(idx) {
+  // idx is in sorted (desc) order, find actual
+  const sorted = [...S.deneme].sort((a,b) => b.date.localeCompare(a.date));
+  const item = sorted[idx];
+  const realIdx = S.deneme.indexOf(item);
+  S.deneme.splice(realIdx, 1);
+  saveState();
+  renderDeneme();
+  toast('Silindi');
+}
+
+// ============================================================
+// SETTINGS
+// ============================================================
+function loadSettings() {
+  document.getElementById('examDate').value = S.examDate;
+  document.getElementById('dailyMin').value = S.dailyMin;
+  document.getElementById('spMat').value = S.speedPerPage.mat;
+  document.getElementById('spFiz').value = S.speedPerPage.fiz;
+  document.getElementById('spKim').value = S.speedPerPage.kim;
+  document.getElementById('spBio').value = S.speedPerPage.bio;
+  document.getElementById('pgMat').value = S.totalPages.mat;
+  document.getElementById('pgFiz').value = S.totalPages.fiz;
+  document.getElementById('pgKim').value = S.totalPages.kim;
+  document.getElementById('pgBio').value = S.totalPages.bio;
+  // Load per-day overrides
+  if (S.dayMins) {
+    for (let d = 0; d <= 6; d++) {
+      const el = document.getElementById('dayMin_' + d);
+      if (el) el.value = S.dayMins[d] || '';
+    }
+  }
+  loadGoalSettings();
+  renderHolidayList();
+  loadSecondBookSettings();
+  loadStartDate();
+  loadQDensity();
+}
+
+function saveExamDate() {
+  S.examDate = document.getElementById('examDate').value;
+  saveState();
+  renderHeader();
+  toast('Sınav tarihi kaydedildi!');
+}
+
+function saveDailyPlan() {
+  S.dailyMin = parseInt(document.getElementById('dailyMin').value) || 120;
+  // Clear future schedule
+  const today = todayStr();
+  for (const ds of Object.keys(S.schedule)) {
+    if (ds >= today) delete S.schedule[ds];
+  }
+  ensureScheduleForWeek();
+  saveState();
+  renderToday();
+  renderWeek();
+  toast('Günlük plan güncellendi!');
+}
+
+function applyAllSP() {
+  const v = parseFloat(document.getElementById('spAll').value);
+  if (!v) return;
+  ['spMat','spFiz','spKim','spBio'].forEach(id => document.getElementById(id).value = v);
+}
+
+function saveSpeedSettings() {
+  S.speedPerPage.mat = parseFloat(document.getElementById('spMat').value) || 10;
+  S.speedPerPage.fiz = parseFloat(document.getElementById('spFiz').value) || 10;
+  S.speedPerPage.kim = parseFloat(document.getElementById('spKim').value) || 7;
+  S.speedPerPage.bio = parseFloat(document.getElementById('spBio').value) || 5;
+  const today = todayStr();
+  for (const ds of Object.keys(S.schedule)) {
+    if (ds >= today) delete S.schedule[ds];
+  }
+  ensureScheduleForWeek();
+  saveState();
+  renderToday();
+  renderWeek();
+  toast('Hız ayarları kaydedildi!');
+}
+
+function savePageSettings() {
+  S.totalPages.mat = parseInt(document.getElementById('pgMat').value) || 424;
+  S.totalPages.fiz = parseInt(document.getElementById('pgFiz').value) || 368;
+  S.totalPages.kim = parseInt(document.getElementById('pgKim').value) || 280;
+  S.totalPages.bio = parseInt(document.getElementById('pgBio').value) || 256;
+  const today = todayStr();
+  for (const ds of Object.keys(S.schedule)) {
+    if (ds >= today) delete S.schedule[ds];
+  }
+  ensureScheduleForWeek();
+  saveState();
+  renderReport();
+  toast('Sayfa sayıları güncellendi!');
+}
+
+function saveDayMinSettings() {
+  if (!S.dayMins) S.dayMins = {};
+  for (let d = 0; d <= 6; d++) {
+    const el = document.getElementById('dayMin_' + d);
+    const val = el ? parseInt(el.value) : NaN;
+    S.dayMins[d] = (!isNaN(val) && val > 0) ? val : null;
+  }
+  const today = todayStr();
+  for (const ds of Object.keys(S.schedule)) {
+    if (ds >= today) delete S.schedule[ds];
+  }
+  ensureScheduleForWeek();
+  saveState();
+  renderToday();
+  renderWeek();
+  renderHeader();
+  toast('Günlük süreler kaydedildi!');
+}
+
+function resetAll() {
+  if (!confirm('Tüm veri silinecek! Emin misin?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  S = defaultState();
+  saveState();
+  ensureScheduleForWeek();
+  renderHeader();
+  renderToday();
+  renderWeek();
+  renderReport();
+  renderDeneme();
+  loadSettings();
+  toast('Sıfırlandı!');
+}
+
+// ============================================================
+// MOTIVASYON SÖZLERİ
+// ============================================================
+const QUOTES = [
+  "Bugün çalışmak yarın kazanmak demek. 🚀",
+  "Her sayfa seni hedefe bir adım yaklaştırıyor. 📖",
+  "YKS bir maraton, her gün küçük adımlar atar. 🏃",
+  "Zor olan bunu yapmak değil, her gün yapmak. 💪",
+  "Rakipler uyurken sen çalış. 🌙",
+  "Başarı tesadüf değil, alışkanlık. ✨",
+  "Bugünün çalışması yarının özgürlüğü. 🎯",
+  "Odaklan, inan, çalış. Sırayla. 🔥",
+  "Hayalini hayal olmaktan çıkar, hedefe çevir. 🏆",
+  "Her soru çözdüğünde biraz daha güçleniyorsun. ⚡",
+  "Mükemmel olmak zorunda değilsin, sadece devam et. 🌱",
+  "Geçen her gün sana daha da yakın. ⏳",
+  "Strateji + çalışma = başarı. Formül bu. 🧪",
+  "Bir gün değil, bu gün. 📅",
+  "Sen bunu hak ediyorsun. Çalış ve al. 🌟",
+];
+let lastQuoteIdx = -1;
+function showNewQuote() {
+  let idx;
+  do { idx = Math.floor(Math.random() * QUOTES.length); } while (idx === lastQuoteIdx);
+  lastQuoteIdx = idx;
+  const el = document.getElementById('quoteText');
+  if (el) el.textContent = QUOTES[idx];
+}
+
+// ============================================================
+// ROZET SİSTEMİ
+// ============================================================
+const BADGE_DEFS = [
+  { id:'first_day',   icon:'🌱', name:'İlk Adım',      desc:'İlk gününü tamamla',              check: () => Object.values(S.dailyDone).some(Boolean) },
+  { id:'streak3',     icon:'🔥', name:'3 Gün Ateş',    desc:'3 gün streak',                    check: () => S.streak >= 3 },
+  { id:'streak7',     icon:'⚡', name:'Haftalık Cevval', desc:'7 gün streak',                  check: () => S.streak >= 7 },
+  { id:'streak14',    icon:'💎', name:'2 Hafta Demir',  desc:'14 gün streak',                   check: () => S.streak >= 14 },
+  { id:'streak30',    icon:'👑', name:'Aylık Kral',     desc:'30 gün streak',                   check: () => S.streak >= 30 },
+  { id:'mat25',       icon:'📐', name:'Mat Yarısı',     desc:'Mat %25 tamamla',                 check: () => (S.completedPages.mat||0) >= S.totalPages.mat * 0.25 },
+  { id:'mat50',       icon:'📐', name:'Mat Yarı Yol',   desc:'Mat %50 tamamla',                 check: () => (S.completedPages.mat||0) >= S.totalPages.mat * 0.5 },
+  { id:'mat100',      icon:'🎓', name:'Mat Bitti!',     desc:'Mat %100 tamamla',                check: () => (S.completedPages.mat||0) >= S.totalPages.mat },
+  { id:'fiz50',       icon:'⚡', name:'Fizik Yarı',     desc:'Fizik %50 tamamla',               check: () => (S.completedPages.fiz||0) >= S.totalPages.fiz * 0.5 },
+  { id:'kim50',       icon:'🧪', name:'Kimya Yarı',     desc:'Kimya %50 tamamla',               check: () => (S.completedPages.kim||0) >= S.totalPages.kim * 0.5 },
+  { id:'bio50',       icon:'🧬', name:'Bio Yarı',       desc:'Biyoloji %50 tamamla',            check: () => (S.completedPages.bio||0) >= S.totalPages.bio * 0.5 },
+  { id:'all50',       icon:'🌈', name:'Dengeli',        desc:'4 dersin %25\'ini tamamla',       check: () => SUBJECTS.every(s => (S.completedPages[s.key]||0) >= S.totalPages[s.key]*0.25) },
+  { id:'deneme1',     icon:'📝', name:'İlk Deneme',     desc:'İlk denemeyi kaydet',             check: () => S.deneme && S.deneme.length >= 1 },
+  { id:'deneme5',     icon:'📊', name:'Deneme Ustası',  desc:'5 deneme kaydet',                 check: () => S.deneme && S.deneme.length >= 5 },
+  { id:'total10h',    icon:'⏱', name:'10 Saat',        desc:'Toplam 10 saat çalış',            check: () => getTotalStudiedMin() >= 600 },
+  { id:'total50h',    icon:'🏅', name:'50 Saat',        desc:'Toplam 50 saat çalış',            check: () => getTotalStudiedMin() >= 3000 },
+];
+
+function getTotalStudiedMin() {
+  let total = 0;
+  Object.entries(S.dailyDone).forEach(([d, done]) => {
+    if (!done) return;
+    const blocks = S.schedule[d] || [];
+    blocks.forEach(b => total += b.doneMin || b.plannedMin || 0);
+  });
+  return total;
+}
+
+function checkBadges() {
+  if (!S.earnedBadges) S.earnedBadges = {};
+  let newEarned = false;
+  for (const b of BADGE_DEFS) {
+    if (!S.earnedBadges[b.id] && b.check()) {
+      S.earnedBadges[b.id] = todayStr();
+      newEarned = true;
+      toast(`🏅 Yeni rozet: ${b.name}!`);
+    }
+  }
+  if (newEarned) saveState();
+}
+
+function renderBadges() {
+  if (!S.earnedBadges) S.earnedBadges = {};
+  const grid = document.getElementById('badgeGrid');
+  let html = '';
+  for (const b of BADGE_DEFS) {
+    const earned = !!S.earnedBadges[b.id];
+    html += `<div class="badge ${earned?'earned':''}">
+      <div class="badge-icon">${b.icon}</div>
+      <div>
+        <div class="badge-name" style="color:${earned?'var(--accent4)':'var(--muted)'}">${b.name}</div>
+        <div class="badge-desc">${b.desc}</div>
+        ${earned ? `<div style="font-size:.6rem;color:var(--muted);margin-top:2px;">${S.earnedBadges[b.id]}</div>` : ''}
+      </div>
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// ============================================================
+// HEDEF NET TAKİBİ
+// ============================================================
+function renderGoalTracker() {
+  const cont = document.getElementById('goalTracker');
+  if (!S.goals) S.goals = { mat:null, fiz:null, kim:null, bio:null };
+  const lastDeneme = S.deneme && S.deneme.length > 0
+    ? [...S.deneme].sort((a,b) => b.date.localeCompare(a.date))[0]
+    : null;
+
+  let html = '';
+  SUBJECTS.forEach(s => {
+    const goal = S.goals[s.key];
+    const current = lastDeneme ? (parseFloat(lastDeneme[s.key]) || 0) : null;
+    const pct = (goal && current !== null) ? Math.min(100, Math.round((current/goal)*100)) : 0;
+    const barColor = pct >= 100 ? 'var(--accent3)' : pct >= 70 ? 'var(--accent4)' : s.color;
+    html += `<div style="margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+        <span>${s.emoji}</span>
+        <span style="font-size:.82rem;font-weight:700;flex:1;">${s.name}</span>
+        ${current !== null ? `<span style="font-size:.8rem;font-family:'Space Mono',monospace;color:${barColor}">${current}</span>` : ''}
+        ${goal ? `<span style="font-size:.75rem;color:var(--muted)">/ hedef ${goal}</span>` : '<span style="font-size:.72rem;color:var(--muted)">hedef yok</span>'}
+        ${(goal && current !== null && current >= goal) ? '<span style="font-size:.9rem">🎯</span>' : ''}
+      </div>
+      ${goal && current !== null ? `
+      <div class="prog-bar-bg">
+        <div class="prog-bar" style="width:${pct}%;background:${barColor}"></div>
+      </div>` : ''}
+    </div>`;
+  });
+  if (!lastDeneme) html += '<p style="font-size:.75rem;color:var(--muted)">Henüz deneme eklenmedi. Denemeler sekmesinden ekle.</p>';
+  cont.innerHTML = html;
+}
+
+function saveGoals() {
+  if (!S.goals) S.goals = {};
+  S.goals.mat = parseFloat(document.getElementById('goalMat').value) || null;
+  S.goals.fiz = parseFloat(document.getElementById('goalFiz').value) || null;
+  S.goals.kim = parseFloat(document.getElementById('goalKim').value) || null;
+  S.goals.bio = parseFloat(document.getElementById('goalBio').value) || null;
+  saveState();
+  toast('Hedefler kaydedildi!');
+}
+
+function loadGoalSettings() {
+  if (!S.goals) return;
+  const map = {mat:'goalMat', fiz:'goalFiz', kim:'goalKim', bio:'goalBio'};
+  for (const [k,id] of Object.entries(map)) {
+    const el = document.getElementById(id);
+    if (el && S.goals[k]) el.value = S.goals[k];
+  }
+}
+
+// ============================================================
+// TATİL GÜNLERİ
+// ============================================================
+function addHoliday() {
+  const val = document.getElementById('holidayDate').value;
+  if (!val) { toast('Tarih seç!'); return; }
+  if (!S.holidays) S.holidays = [];
+  if (S.holidays.includes(val)) { toast('Zaten eklendi!'); return; }
+  S.holidays.push(val);
+  S.holidays.sort();
+  // Remove from schedule and regenerate
+  delete S.schedule[val];
+  if (val >= todayStr()) generateSchedule(val, 1);
+  saveState();
+  renderHolidayList();
+  renderToday();
+  renderWeek();
+  toast('🏖 Tatil günü eklendi!');
+}
+
+function removeHoliday(ds) {
+  S.holidays = (S.holidays || []).filter(h => h !== ds);
+  delete S.schedule[ds];
+  if (ds >= todayStr()) generateSchedule(ds, 1);
+  saveState();
+  renderHolidayList();
+  renderToday();
+  renderWeek();
+  toast('Tatil günü kaldırıldı');
+}
+
+function renderHolidayList() {
+  const cont = document.getElementById('holidayList');
+  if (!S.holidays || S.holidays.length === 0) {
+    cont.innerHTML = '<p style="font-size:.75rem;color:var(--muted);padding:8px 0;">Tatil günü yok.</p>';
+    return;
+  }
+  const today = todayStr();
+  let html = '';
+  [...S.holidays].sort().forEach(ds => {
+    const isPast = ds < today;
+    html += `<div class="holiday-card" style="opacity:${isPast?0.5:1}">
+      <span>🏖</span>
+      <span style="flex:1;font-size:.85rem;">${dateLabel(ds)}</span>
+      <span style="font-size:.72rem;color:var(--muted);margin-right:6px;">${isPast?'geçti':''}</span>
+      <button class="btn sm danger" onclick="removeHoliday('${ds}')">✕</button>
+    </div>`;
+  });
+  cont.innerHTML = html;
+}
+
+// ============================================================
+// GRAFİKLER (Canvas - no library needed)
+// ============================================================
+function drawPieChart() {
+  const canvas = document.getElementById('pieChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Gather data: total studied mins per subject
+  const data = {};
+  SUBJECTS.forEach(s => data[s.key] = 0);
+  Object.entries(S.dailyDone).forEach(([d, done]) => {
+    if (!done) return;
+    const blocks = S.schedule[d] || [];
+    blocks.forEach(b => { data[b.ders] = (data[b.ders]||0) + (b.doneMin || b.plannedMin || 0); });
+  });
+
+  const total = Object.values(data).reduce((a,b) => a+b, 0);
+  if (total === 0) {
+    ctx.fillStyle = '#6b6b88';
+    ctx.font = '14px Syne, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Henüz veri yok', W/2, H/2);
+    return;
+  }
+
+  const colors = { mat:'#6c63ff', fiz:'#43e97b', kim:'#f8b500', bio:'#ff6584' };
+  const cx = W/2, cy = H/2, r = Math.min(W,H)/2 - 20;
+  let startAngle = -Math.PI/2;
+
+  SUBJECTS.forEach(s => {
+    const val = data[s.key];
+    if (!val) return;
+    const slice = (val / total) * 2 * Math.PI;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, startAngle, startAngle + slice);
+    ctx.closePath();
+    ctx.fillStyle = colors[s.key];
+    ctx.fill();
+    ctx.strokeStyle = '#0a0a0f';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Label
+    const mid = startAngle + slice/2;
+    const lx = cx + (r * 0.65) * Math.cos(mid);
+    const ly = cy + (r * 0.65) * Math.sin(mid);
+    const pct = Math.round((val/total)*100);
+    if (pct > 5) {
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px Space Mono, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pct+'%', lx, ly);
+    }
+    startAngle += slice;
+  });
+
+  // Legend
+  let ly = r*2 + 30;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  let lx2 = 10;
+  SUBJECTS.forEach((s, i) => {
+    const val = data[s.key];
+    const hrs = Math.floor(val/60);
+    const mins = val%60;
+    const label = `${s.emoji} ${s.name}: ${hrs>0?hrs+'s':''}${mins}dk`;
+    if (i === 2) { lx2 = W/2; ly = r*2 + 30; }
+    ctx.fillStyle = colors[s.key];
+    ctx.fillRect(lx2, ly - 5, 10, 10);
+    ctx.fillStyle = '#e8e8f0';
+    ctx.font = '10px Syne, sans-serif';
+    ctx.fillText(label, lx2 + 14, ly);
+    if (i < 2) ly += 18;
+  });
+}
+
+// ============================================================
+// ZAYİF KONU ANALİZİ
+// ============================================================
+function renderWeakTopics() {
+  const cont = document.getElementById('weakTopics');
+  if (!S.completedSections) S.completedSections = {};
+
+  // Find sections not yet done — score by: smallest page range = smallest content = easy to knock out
+  // Also sort by how many days since it should have been done (based on page order)
+  const undone = [];
+  for (const sub of SUBJECTS) {
+    for (const sec of BOOK_SECTIONS[sub.key]) {
+      if (!S.completedSections[sec.id]) {
+        const pages = sec.endPage - sec.startPage + 1;
+        undone.push({ ...sec, subKey: sub.key, sub, pages });
+      }
+    }
+  }
+
+  if (undone.length === 0) {
+    cont.innerHTML = '<div class="empty">🎉 Tüm konular tamamlandı!</div>';
+    return;
+  }
+
+  // Score: earliest start page = highest priority to do first
+  undone.sort((a, b) => a.startPage - b.startPage);
+  const top = undone.slice(0, 6);
+
+  let html = '';
+  top.forEach(sec => {
+    const color = sec.sub.color;
+    html += `<div class="weak-item">
+      <span style="font-size:1rem">${sec.sub.emoji}</span>
+      <div style="flex:1">
+        <div style="font-size:.82rem;font-weight:700;">${sec.name}</div>
+        <div style="font-size:.7rem;color:var(--muted);">${sec.sub.name} · sf.${sec.startPage}–${sec.endPage}</div>
+      </div>
+      <div style="font-size:.72rem;font-family:'Space Mono',monospace;color:${color}">${sec.pages} sf</div>
+    </div>`;
+  });
+  cont.innerHTML = html;
+}
+
+// ============================================================
+// KONFETİ
+// ============================================================
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = [];
+  const colors = ['#6c63ff','#43e97b','#f8b500','#ff6584','#fff','#00d4ff'];
+  for (let i = 0; i < 120; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      rot: Math.random() * 360,
+      vx: (Math.random()-0.5) * 3,
+      vy: Math.random() * 4 + 2,
+      vr: (Math.random()-0.5) * 8,
+    });
+  }
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x + p.w/2, p.y + p.h/2);
+      ctx.rotate(p.rot * Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    });
+    frame++;
+    if (frame < 160) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+// ============================================================
+// ODAK MODU (Focus Mode)
+// ============================================================
+let focusInterval = null;
+let focusSeconds = 0;
+let focusTotal = 0;
+let focusPaused = false;
+let focusPhase = 'work'; // 'work' | 'break'
+let FOCUS_WORK = 25 * 60;
+let FOCUS_BREAK = 5 * 60;
+let focusBlockIdx = 0;
+let focusBlocks = [];
+
+function startFocusMode() {
+  const today = todayStr();
+  const blocks = (S.schedule[today] || []).filter(b => !b.isDone);
+  if (blocks.length === 0) { toast('Tüm dersler tamamlandı! 🎉'); return; }
+  focusBlocks = blocks;
+  // Load saved durations
+  const savedWork = parseInt(localStorage.getItem('focusWorkMin') || '25');
+  const savedBreak = parseInt(localStorage.getItem('focusBreakMin') || '5');
+  document.getElementById('focusWorkMin').value = savedWork;
+  document.getElementById('focusBreakMin').value = savedBreak;
+  showFocusSetup();
+  document.getElementById('focusOverlay').classList.add('active');
+}
+
+function showFocusSetup() {
+  clearInterval(focusInterval);
+  focusPaused = false;
+  document.getElementById('focusSetup').style.display = 'flex';
+  document.getElementById('focusSetup').style.flexDirection = 'column';
+  document.getElementById('focusSetup').style.alignItems = 'center';
+  document.getElementById('focusSession').style.display = 'none';
+}
+
+function beginFocusSession() {
+  const workMin = parseInt(document.getElementById('focusWorkMin').value) || 25;
+  const breakMin = parseInt(document.getElementById('focusBreakMin').value) || 5;
+  FOCUS_WORK = workMin * 60;
+  FOCUS_BREAK = breakMin * 60;
+  localStorage.setItem('focusWorkMin', workMin);
+  localStorage.setItem('focusBreakMin', breakMin);
+
+  focusBlockIdx = 0;
+  focusPhase = 'work';
+  focusSeconds = FOCUS_WORK;
+  focusTotal = FOCUS_WORK;
+  focusPaused = false;
+
+  document.getElementById('focusSetup').style.display = 'none';
+  document.getElementById('focusSession').style.display = 'flex';
+  document.getElementById('focusSession').style.flexDirection = 'column';
+  document.getElementById('focusSession').style.alignItems = 'center';
+
+  updateFocusDisplay();
+  clearInterval(focusInterval);
+  focusInterval = setInterval(focusTick, 1000);
+}
+
+function updateFocusDisplay() {
+  const b = focusBlocks[focusBlockIdx % focusBlocks.length];
+  if (!b) return;
+  const sub = SUBJECTS.find(s => s.key === b.ders);
+  document.getElementById('focusEmoji').textContent = sub.emoji;
+  document.getElementById('focusTitle').textContent = sub.name;
+  document.getElementById('focusPages').textContent = `sf. ${b.startPage}–${b.endPage}`;
+  const mins = String(Math.floor(focusSeconds/60)).padStart(2,'0');
+  const secs = String(focusSeconds%60).padStart(2,'0');
+  document.getElementById('focusTimer').textContent = `${mins}:${secs}`;
+  document.getElementById('focusLabel').textContent = focusPhase === 'work' ? 'ÇALIŞMA SÜRESİ' : '☕ MOLA';
+  const pct = ((focusTotal - focusSeconds) / focusTotal) * 100;
+  document.getElementById('focusProgressBar').style.width = pct + '%';
+  document.getElementById('focusProgressBar').style.background = focusPhase === 'work' ? 'var(--accent)' : 'var(--accent3)';
+}
+
+function focusTick() {
+  if (focusPaused) return;
+  focusSeconds--;
+  if (focusSeconds <= 0) {
+    if (focusPhase === 'work') {
+      toast('⏰ Süre bitti! Mola zamanı ☕');
+      focusPhase = 'break'; focusSeconds = FOCUS_BREAK; focusTotal = FOCUS_BREAK;
+      focusBlockIdx++;
+    } else {
+      toast('☕ Mola bitti! Devam 💪');
+      focusPhase = 'work'; focusSeconds = FOCUS_WORK; focusTotal = FOCUS_WORK;
+    }
+  }
+  updateFocusDisplay();
+}
+
+function toggleFocusPause() {
+  focusPaused = !focusPaused;
+  document.getElementById('focusPauseBtn').textContent = focusPaused ? '▶ Devam Et' : '⏸ Duraklat';
+}
+
+function skipFocusPhase() {
+  focusSeconds = 1;
+  focusTick();
+}
+
+function exitFocusMode() {
+  clearInterval(focusInterval);
+  document.getElementById('focusOverlay').classList.remove('active');
+  document.getElementById('focusSetup').style.display = 'flex';
+  document.getElementById('focusSession').style.display = 'none';
+}
+
+// ============================================================
+// HAFTALIK RAPOR (Otomatik Pazar)
+// ============================================================
+function renderWeeklyReport() {
+  const el = document.getElementById('weeklyReportBanner');
+  if (!el) return;
+  // Find this week's Mon-Sun
+  const today = new Date(); today.setHours(0,0,0,0);
+  const dayOfWeek = today.getDay(); // 0=Sun
+  const monOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+  const mon = new Date(today); mon.setDate(today.getDate() + monOffset);
+
+  let totalMin = 0, daysCompleted = 0;
+  const perSubject = { mat:0, fiz:0, kim:0, bio:0 };
+  const dayData = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    const ds = d.toISOString().slice(0,10);
+    const done = !!S.dailyDone[ds];
+    const blocks = S.schedule[ds] || [];
+    let dayMin = 0;
+    blocks.forEach(b => {
+      const m = b.doneMin || (done ? b.plannedMin : 0) || 0;
+      totalMin += m; dayMin += m;
+      perSubject[b.ders] = (perSubject[b.ders]||0) + m;
+    });
+    if (done) daysCompleted++;
+    dayData.push({ ds, done, dayMin });
+  }
+
+  const dayNames = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  let barsHtml = dayData.map((d,i) => {
+    const maxH = 40;
+    const weekMax = Math.max(...dayData.map(x => x.dayMin), 1);
+    const h = Math.max(3, Math.round((d.dayMin/weekMax)*maxH));
+    return `<div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+      <div style="font-size:.65rem;color:var(--muted);font-family:'Space Mono',monospace;">${d.dayMin>0?d.dayMin+'dk':''}</div>
+      <div style="width:24px;height:${h}px;background:${d.done?'var(--accent)':'var(--border)'};border-radius:4px 4px 0 0;"></div>
+      <div style="font-size:.65rem;color:var(--muted);">${dayNames[i]}</div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `<div class="weekly-report-card">
+    <h3>📅 Bu Haftanın Özeti</h3>
+    <div style="display:flex;align-items:flex-end;gap:6px;margin-bottom:12px;justify-content:center;">${barsHtml}</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;">
+      <span>✅ <strong>${daysCompleted}/7</strong> gün</span>
+      <span>⏱ <strong>${Math.floor(totalMin/60)}s ${totalMin%60}dk</strong></span>
+      ${SUBJECTS.map(s=>`<span style="color:${s.color}">${s.emoji} ${Math.round((perSubject[s.key]||0)/60*10)/10}s</span>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// TEKRAR PROGRAMI (Spaced Repetition)
+// ============================================================
+// reviewLog[secId] = [{ doneDate, reviewDate, reviewDone }]
+const REVIEW_INTERVALS = [1, 3, 7, 14, 30]; // days after completion
+
+function getReviewSchedule(secId) {
+  if (!S.reviewLog) S.reviewLog = {};
+  return S.reviewLog[secId] || [];
+}
+
+function markReviewDone(secId, reviewIdx) {
+  if (!S.reviewLog) S.reviewLog = {};
+  if (!S.reviewLog[secId]) return;
+  S.reviewLog[secId][reviewIdx].reviewDone = true;
+  saveState();
+  renderReview();
+  toast('✅ Tekrar tamamlandı!');
+}
+
+function removeReview(secId) {
+  if (!S.reviewLog) return;
+  delete S.reviewLog[secId];
+  saveState();
+  renderReview();
+  toast('🗑 Tekrar kaldırıldı');
+}
+
+function buildReviewSchedule(secId, doneDate) {
+  if (!S.reviewLog) S.reviewLog = {};
+  const existing = S.reviewLog[secId] || [];
+  if (existing.length > 0) return; // already scheduled
+  const base = new Date(doneDate + 'T00:00:00');
+  S.reviewLog[secId] = REVIEW_INTERVALS.map(days => {
+    const rd = new Date(base); rd.setDate(rd.getDate() + days);
+    return { doneDate, reviewDate: rd.toISOString().slice(0,10), reviewDone: false };
+  });
+}
+
+function renderReview() {
+  if (!S.completedSections) S.completedSections = {};
+  if (!S.reviewLog) S.reviewLog = {};
+  const today = todayStr();
+
+  // Build review schedule for newly completed sections
+  for (const [secId, val] of Object.entries(S.completedSections)) {
+    if (val) {
+      const doneDate = S.sectionDoneDates && S.sectionDoneDates[secId] ? S.sectionDoneDates[secId] : today;
+      buildReviewSchedule(secId, doneDate);
+    }
+  }
+
+  // Find due today
+  const due = [];
+  const upcoming = [];
+  for (const [secId, reviews] of Object.entries(S.reviewLog)) {
+    reviews.forEach((r, idx) => {
+      if (r.reviewDone) return;
+      // Find section info
+      let secInfo = null;
+      for (const sub of SUBJECTS) {
+        const found = BOOK_SECTIONS[sub.key].find(s => s.id === secId);
+        if (found) { secInfo = { ...found, sub }; break; }
+      }
+      if (!secInfo) return;
+      if (r.reviewDate <= today) due.push({ secId, idx, ...r, secInfo });
+      else if (r.reviewDate <= addDays(today, 7)) upcoming.push({ secId, idx, ...r, secInfo });
+    });
+  }
+
+  // Render due
+  const dueEl = document.getElementById('reviewDue');
+  if (due.length === 0) {
+    dueEl.innerHTML = '<div class="empty">🎉 Bugün tekrar yapılacak konu yok!</div>';
+  } else {
+    let h = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><h3 style="font-size:.9rem;font-weight:800;">📌 Bugün Tekrar Et</h3><span style="background:var(--accent2);color:#fff;border-radius:20px;padding:2px 8px;font-size:.7rem;font-weight:700;">${due.length}</span></div>`;
+    due.forEach(item => {
+      h += `<div class="weak-item">
+        <span>${item.secInfo.sub.emoji}</span>
+        <div style="flex:1;">
+          <div style="font-size:.83rem;font-weight:700;">${item.secInfo.name}</div>
+          <div style="font-size:.7rem;color:var(--muted);">${item.secInfo.sub.name} · sf.${item.secInfo.startPage}–${item.secInfo.endPage}</div>
+        </div>
+        <span style="font-size:.7rem;color:var(--muted);margin-right:8px;">${REVIEW_INTERVALS[item.idx]}. gün tekrarı</span>
+        <button class="btn sm" onclick="markReviewDone('${item.secId}',${item.idx})">✓</button>
+        <button class="btn sm danger" onclick="removeReview('${item.secId}')" title="Tekrarı kaldır">✕</button>
+      </div>`;
+    });
+    dueEl.innerHTML = h;
+  }
+
+  // Render upcoming
+  const upEl = document.getElementById('reviewUpcoming');
+  if (upcoming.length === 0) {
+    upEl.innerHTML = '<div class="empty" style="padding:16px 0;">Önümüzdeki 7 günde tekrar yok.</div>';
+  } else {
+    let h = '';
+    upcoming.forEach(item => {
+      const diff = Math.ceil((new Date(item.reviewDate) - new Date(today+'T00:00:00')) / 86400000);
+      h += `<div class="weak-item" style="opacity:.7;">
+        <span>${item.secInfo.sub.emoji}</span>
+        <div style="flex:1;">
+          <div style="font-size:.83rem;font-weight:600;">${item.secInfo.name}</div>
+          <div style="font-size:.7rem;color:var(--muted);">${item.secInfo.sub.name}</div>
+        </div>
+        <span style="font-size:.72rem;font-family:'Space Mono',monospace;color:var(--muted);">${diff} gün sonra</span>
+        <button class="btn sm danger" onclick="removeReview('${item.secId}')" title="Tekrarı kaldır" style="margin-left:6px;">✕</button>
+      </div>`;
+    });
+    upEl.innerHTML = h;
+  }
+}
+
+function addDays(dateStr, n) {
+  const d = new Date(dateStr+'T00:00:00'); d.setDate(d.getDate()+n);
+  return d.toISOString().slice(0,10);
+}
+
+// ============================================================
+// ÇOKLU KİTAP DESTEĞİ (2. Kaynak)
+// ============================================================
+function saveSecondBook() {
+  if (!S.secondBook) S.secondBook = {};
+  S.secondBook.mat = parseInt(document.getElementById('b2pgMat').value) || 0;
+  S.secondBook.fiz = parseInt(document.getElementById('b2pgFiz').value) || 0;
+  S.secondBook.kim = parseInt(document.getElementById('b2pgKim').value) || 0;
+  S.secondBook.bio = parseInt(document.getElementById('b2pgBio').value) || 0;
+  S.secondBook.sp  = parseFloat(document.getElementById('b2sp').value) || 7;
+  // Add to totalPages
+  const orig = { mat:424, fiz:368, kim:280, bio:256 };
+  for (const k of ['mat','fiz','kim','bio']) {
+    S.totalPages[k] = orig[k] + (S.secondBook[k] || 0);
+  }
+  // Clear & regen schedule
+  const today = todayStr();
+  for (const ds of Object.keys(S.schedule)) { if (ds >= today) delete S.schedule[ds]; }
+  ensureScheduleForWeek();
+  saveState();
+  renderSecondBookStatus();
+  renderHeader();
+  toast('2. kitap eklendi!');
+}
+
+function removeSecondBook() {
+  S.secondBook = null;
+  S.totalPages = { mat:424, fiz:368, kim:280, bio:256 };
+  const today = todayStr();
+  for (const ds of Object.keys(S.schedule)) { if (ds >= today) delete S.schedule[ds]; }
+  ensureScheduleForWeek();
+  saveState();
+  renderSecondBookStatus();
+  renderHeader();
+  toast('2. kitap kaldırıldı');
+}
+
+function renderSecondBookStatus() {
+  const el = document.getElementById('secondBookStatus');
+  if (!el) return;
+  if (!S.secondBook || !Object.values(S.secondBook).some(v => v > 0)) {
+    el.textContent = '2. kaynak kitap eklenmemiş.';
+    return;
+  }
+  el.innerHTML = `✅ 2. kitap aktif — Mat:+${S.secondBook.mat||0} Fiz:+${S.secondBook.fiz||0} Kim:+${S.secondBook.kim||0} Bio:+${S.secondBook.bio||0} sf.`;
+}
+
+function loadSecondBookSettings() {
+  if (!S.secondBook) { renderSecondBookStatus(); return; }
+  const map = {mat:'b2pgMat', fiz:'b2pgFiz', kim:'b2pgKim', bio:'b2pgBio'};
+  for (const [k,id] of Object.entries(map)) {
+    const el = document.getElementById(id);
+    if (el && S.secondBook[k]) el.value = S.secondBook[k];
+  }
+  const sp = document.getElementById('b2sp');
+  if (sp && S.secondBook.sp) sp.value = S.secondBook.sp;
+  renderSecondBookStatus();
+}
+
+// ============================================================
+// TYT NET HESAPLAYICI
+// ============================================================
+const NET_SUBJECTS = [
+  { key:'mat', name:'Matematik', emoji:'📐', color:'var(--mat)', total:40 },
+  { key:'fiz', name:'Fizik',     emoji:'⚡', color:'var(--fiz)', total:14 },
+  { key:'kim', name:'Kimya',     emoji:'🧪', color:'var(--kim)', total:13 },
+  { key:'bio', name:'Biyoloji',  emoji:'🧬', color:'var(--bio)', total:13 },
+];
+let netState = { mat:{d:0,y:0}, fiz:{d:0,y:0}, kim:{d:0,y:0}, bio:{d:0,y:0} };
+
+function renderNetCalc() {
+  const cont = document.getElementById('netCards');
+  let html = '';
+  for (const s of NET_SUBJECTS) {
+    const st = netState[s.key];
+    const net = Math.max(0, st.d - st.y/4);
+    const pct = Math.round((net / s.total) * 100);
+    html += `
+    <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid ${s.color};border-radius:var(--card-r);padding:14px 16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <span>${s.emoji}</span>
+        <span style="font-weight:700;flex:1;">${s.name}</span>
+        <span style="font-family:'Space Mono',monospace;font-size:1.1rem;font-weight:800;color:${s.color}">${net.toFixed(2)}</span>
+        <span style="font-size:.72rem;color:var(--muted);">/ ${s.total}</span>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <label style="font-size:.7rem;color:var(--muted);">✅ Doğru</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button onclick="changeNet('${s.key}','d',-1)" style="width:28px;height:28px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:1rem;cursor:pointer;">−</button>
+            <input type="number" min="0" max="${s.total}" value="${st.d}"
+              oninput="setNet('${s.key}','d',this.value)"
+              style="width:52px;text-align:center;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-family:'Space Mono',monospace;font-size:.9rem;padding:4px;">
+            <button onclick="changeNet('${s.key}','d',1)" style="width:28px;height:28px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:1rem;cursor:pointer;">+</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <label style="font-size:.7rem;color:var(--muted);">❌ Yanlış</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button onclick="changeNet('${s.key}','y',-1)" style="width:28px;height:28px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:1rem;cursor:pointer;">−</button>
+            <input type="number" min="0" max="${s.total}" value="${st.y}"
+              oninput="setNet('${s.key}','y',this.value)"
+              style="width:52px;text-align:center;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-family:'Space Mono',monospace;font-size:.9rem;padding:4px;">
+            <button onclick="changeNet('${s.key}','y',1)" style="width:28px;height:28px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:1rem;cursor:pointer;">+</button>
+          </div>
+        </div>
+        <div style="flex:1;min-width:80px;">
+          <div class="prog-bar-bg" style="margin-top:16px;">
+            <div class="prog-bar" style="width:${pct}%;background:${s.color}"></div>
+          </div>
+          <div style="font-size:.65rem;color:var(--muted);margin-top:3px;text-align:right;">${pct}%</div>
+        </div>
+      </div>
+    </div>`;
+  }
+  cont.innerHTML = html;
+  updateNetTotal();
+}
+
+function changeNet(key, type, delta) {
+  const s = NET_SUBJECTS.find(x => x.key === key);
+  netState[key][type] = Math.max(0, Math.min(s.total, (netState[key][type] || 0) + delta));
+  renderNetCalc();
+}
+
+function setNet(key, type, val) {
+  const s = NET_SUBJECTS.find(x => x.key === key);
+  netState[key][type] = Math.max(0, Math.min(s.total, parseInt(val) || 0));
+  updateNetTotal();
+}
+
+function updateNetTotal() {
+  let total = 0;
+  for (const s of NET_SUBJECTS) {
+    total += Math.max(0, netState[s.key].d - netState[s.key].y / 4);
+  }
+  const el = document.getElementById('netTotal');
+  if (el) el.textContent = total.toFixed(2);
+
+  // Compare with goals
+  const gs = document.getElementById('netGoalStatus');
+  if (!gs || !S.goals) return;
+  let goalTotal = 0;
+  let goalSet = false;
+  for (const s of NET_SUBJECTS) {
+    if (S.goals[s.key]) { goalTotal += S.goals[s.key]; goalSet = true; }
+  }
+  if (!goalSet) { gs.innerHTML = ''; return; }
+  const diff = total - goalTotal;
+  const cls = diff >= 0 ? 'color:var(--accent3)' : 'color:var(--accent2)';
+  gs.innerHTML = `<div style="font-size:.8rem;${cls};font-weight:700;">
+    Hedefe göre: ${diff >= 0 ? '+' : ''}${diff.toFixed(2)}
+    <div style="font-size:.7rem;color:var(--muted);font-weight:400;">Hedef: ${goalTotal}</div>
+  </div>`;
+}
+
+function resetNetCalc() {
+  netState = { mat:{d:0,y:0}, fiz:{d:0,y:0}, kim:{d:0,y:0}, bio:{d:0,y:0} };
+  renderNetCalc();
+}
+
+// ============================================================
+// TEMA RENGİ
+// ============================================================
+const THEMES = {
+  purple: { accent:'#6c63ff', accent2:'#ff6584', accent3:'#43e97b', accent4:'#f8b500' },
+  blue:   { accent:'#2979ff', accent2:'#ff6584', accent3:'#43e97b', accent4:'#f8b500' },
+  teal:   { accent:'#00bcd4', accent2:'#ff6584', accent3:'#69f0ae', accent4:'#f8b500' },
+  green:  { accent:'#00c853', accent2:'#ff6584', accent3:'#b9f6ca', accent4:'#f8b500' },
+  orange: { accent:'#ff6d00', accent2:'#f44336', accent3:'#43e97b', accent4:'#ffd740' },
+  red:    { accent:'#f44336', accent2:'#ff6584', accent3:'#43e97b', accent4:'#f8b500' },
+  pink:   { accent:'#e91e63', accent2:'#ff6584', accent3:'#43e97b', accent4:'#f8b500' },
+};
+
+function setTheme(name) {
+  const t = THEMES[name];
+  if (!t) return;
+  const root = document.documentElement;
+  root.style.setProperty('--accent',  t.accent);
+  root.style.setProperty('--accent2', t.accent2);
+  root.style.setProperty('--accent3', t.accent3);
+  root.style.setProperty('--accent4', t.accent4);
+  localStorage.setItem('theme', name);
+  // Update swatch borders
+  document.querySelectorAll('[data-theme]').forEach(el => {
+    el.style.border = el.dataset.theme === name ? '3px solid #fff' : '3px solid transparent';
+  });
+  toast('🎨 Tema değiştirildi!');
+}
+
+function loadTheme() {
+  const saved = localStorage.getItem('theme') || 'purple';
+  setTheme(saved);
+}
+
+// ============================================================
+// SES EFEKTLERİ
+// ============================================================
+function playDoneSound() {
+  const enabled = localStorage.getItem('soundEnabled') === 'true';
+  if (!enabled) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [523, 659, 784, 1047]; // C E G C
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      const t = ctx.currentTime + i * 0.12;
+      gain.gain.setValueAtTime(0.25, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+      osc.start(t); osc.stop(t + 0.25);
+    });
+  } catch(e) {}
+}
+
+function testSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [523, 659, 784, 1047];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      const t = ctx.currentTime + i * 0.12;
+      gain.gain.setValueAtTime(0.25, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+      osc.start(t); osc.stop(t + 0.25);
+    });
+  } catch(e) { toast('Ses çalınamadı: ' + e.message); }
+}
+
+function saveSoundPref() {
+  const val = document.getElementById('soundEnabled').checked;
+  localStorage.setItem('soundEnabled', val);
+  toast(val ? '🔔 Ses açıldı' : '🔕 Ses kapatıldı');
+}
+
+function loadSoundPref() {
+  const el = document.getElementById('soundEnabled');
+  if (el) el.checked = localStorage.getItem('soundEnabled') === 'true';
+}
+
+// ============================================================
+// TAM EKRAN
+// ============================================================
+function toggleFullscreen() {
+  const el = document.documentElement;
+  const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement;
+  if (!isFs) {
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (req) req.call(el);
+  } else {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+    if (exit) exit.call(document);
+  }
+}
+
+// ============================================================
+// UYGULAMA ADI
+// ============================================================
+function editAppName() {
+  const current = localStorage.getItem('appName') || 'YKS TYT Planer';
+  const newName = prompt('Uygulama adını gir:', current);
+  if (newName && newName.trim()) {
+    localStorage.setItem('appName', newName.trim());
+    document.getElementById('appTitle').textContent = '📚 ' + newName.trim();
+    document.title = newName.trim();
+  }
+}
+
+function loadAppName() {
+  const saved = localStorage.getItem('appName');
+  if (saved) {
+    document.getElementById('appTitle').textContent = '📚 ' + saved;
+    document.title = saved;
+  }
+}
+
+// ============================================================
+// TEST TOPLU İŞARETLE
+// ============================================================
+function bulkToggleGroup(subKey, bolumName, forceState) {
+  if (!S.completedSections) S.completedSections = {};
+  if (!S.sectionDoneDates) S.sectionDoneDates = {};
+  const sections = BOOK_SECTIONS[subKey].filter(s => s.bolum === bolumName);
+  const allDone = sections.every(s => S.completedSections[s.id]);
+  const newState = forceState !== undefined ? forceState : !allDone;
+  sections.forEach(sec => {
+    S.completedSections[sec.id] = newState;
+    if (newState) S.sectionDoneDates[sec.id] = todayStr();
+    else { delete S.sectionDoneDates[sec.id]; if (S.reviewLog) delete S.reviewLog[sec.id]; }
+  });
+  // Recalc completedPages
+  let maxDonePage = 0;
+  for (const sec of BOOK_SECTIONS[subKey]) {
+    if (S.completedSections[sec.id]) maxDonePage = Math.max(maxDonePage, sec.endPage);
+  }
+  S.completedPages[subKey] = maxDonePage;
+  const today = todayStr();
+  for (const ds of Object.keys(S.schedule)) { if (ds >= today) delete S.schedule[ds]; }
+  ensureScheduleForWeek();
+  saveState();
+  filterTests(testFilter);
+  renderHeader();
+  toast(newState ? `✅ ${bolumName} tamamlandı` : `↩ ${bolumName} geri alındı`);
+}
+
+// ============================================================
+// GEÇMİŞ TAB
+// ============================================================
+function renderHistory() {
+  const sel = document.getElementById('historyMonth');
+  const months = new Set();
+  const today = todayStr();
+  Object.keys(S.schedule).forEach(ds => { if (ds <= today) months.add(ds.slice(0,7)); });
+  const sorted = [...months].sort().reverse();
+  if (sel.options.length === 0 || sel.dataset.built !== '1') {
+    sel.innerHTML = sorted.map(m => `<option value="${m}">${m}</option>`).join('');
+    sel.dataset.built = '1';
+  }
+  const month = sel.value || sorted[0];
+  if (!month) { document.getElementById('historyContent').innerHTML = '<div class="empty">Geçmiş bulunamadı.</div>'; return; }
+
+  const days = Object.keys(S.schedule)
+    .filter(ds => ds.startsWith(month) && ds <= today)
+    .sort().reverse();
+
+  if (days.length === 0) {
+    document.getElementById('historyContent').innerHTML = '<div class="empty">Bu ay için geçmiş yok.</div>';
+    return;
+  }
+
+  let html = '';
+  days.forEach(ds => {
+    const blocks = S.schedule[ds] || [];
+    const done = !!S.dailyDone[ds];
+    const isHoliday = S.holidays && S.holidays.includes(ds);
+    let totalMin = 0; blocks.forEach(b => totalMin += b.plannedMin || 0);
+    html += `<div style="background:var(--surface);border:1px solid ${done?'var(--accent3)':isHoliday?'var(--muted)':'var(--border)'};border-radius:var(--card-r);padding:12px 14px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:${blocks.length?'8px':'0'};">
+        <span style="font-size:1rem;">${done?'✅':isHoliday?'🏖':'❌'}</span>
+        <span style="font-weight:700;font-size:.88rem;flex:1;">${dateLabel(ds)}</span>
+        ${isHoliday ? '<span style="font-size:.72rem;color:var(--muted);">Tatil</span>' : 
+          `<span style="font-size:.75rem;font-family:\'Space Mono\',monospace;color:var(--muted);">${totalMin}dk</span>`}
+      </div>
+      ${blocks.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${blocks.map(b => {
+          const sub = SUBJECTS.find(s => s.key === b.ders);
+          return `<span style="font-size:.7rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:2px 8px;${b.isDone?'border-color:'+sub.color+';':''}">
+            ${sub.emoji} sf.${b.startPage}–${b.endPage} ${b.isDone?'✓':''}
+          </span>`;
+        }).join('')}
+      </div>` : ''}
+    </div>`;
+  });
+  document.getElementById('historyContent').innerHTML = html;
+}
+
+// ============================================================
+// PROGRAM BAŞLANGIÇ TARİHİ
+// ============================================================
+function saveStartDate() {
+  const val = document.getElementById('startDateInp').value;
+  if (!val) { toast('Tarih seç!'); return; }
+  S.startDate = val;
+  // Clear future schedule from new start date
+  for (const ds of Object.keys(S.schedule)) {
+    if (ds >= val) delete S.schedule[ds];
+  }
+  ensureScheduleForWeek();
+  saveState();
+  renderToday();
+  renderWeek();
+  renderHeader();
+  toast('Program başlangıcı güncellendi!');
+}
+
+function loadStartDate() {
+  const el = document.getElementById('startDateInp');
+  if (el) el.value = S.startDate || todayStr();
+}
+
+// ============================================================
+// SORU YOĞUNLUĞU (Tahmini Çözülen Soru)
+// ============================================================
+function saveQDensity() {
+  if (!S.qDensity) S.qDensity = {};
+  S.qDensity.mat = parseInt(document.getElementById('qpMat').value) || 10;
+  S.qDensity.fiz = parseInt(document.getElementById('qpFiz').value) || 8;
+  S.qDensity.kim = parseInt(document.getElementById('qpKim').value) || 8;
+  S.qDensity.bio = parseInt(document.getElementById('qpBio').value) || 8;
+  saveState();
+  toast('Soru yoğunluğu kaydedildi!');
+}
+
+function loadQDensity() {
+  if (!S.qDensity) return;
+  const map = {mat:'qpMat', fiz:'qpFiz', kim:'qpKim', bio:'qpBio'};
+  for (const [k,id] of Object.entries(map)) {
+    const el = document.getElementById(id);
+    if (el && S.qDensity[k]) el.value = S.qDensity[k];
+  }
+}
+
+function renderQuestionEstimate() {
+  const cont = document.getElementById('questionEstimate');
+  if (!cont) return;
+  const qd = S.qDensity || { mat:10, fiz:8, kim:8, bio:8 };
+  let html = '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
+  let grandTotal = 0;
+  SUBJECTS.forEach(s => {
+    const pages = S.completedPages[s.key] || 0;
+    const qs = pages * (qd[s.key] || 8);
+    grandTotal += qs;
+    html += `<div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid ${s.color};border-radius:10px;padding:10px 14px;flex:1;min-width:100px;">
+      <div style="font-size:1.3rem;font-weight:800;font-family:'Space Mono',monospace;color:${s.color}">${qs.toLocaleString()}</div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:2px;">${s.emoji} ${s.name}</div>
+    </div>`;
+  });
+  html += `</div>
+  <div style="text-align:right;margin-top:8px;font-size:.8rem;color:var(--muted);">
+    Toplam: <strong style="color:var(--text)">${grandTotal.toLocaleString()} soru</strong>
+    <span style="font-size:.65rem;display:block;margin-top:2px;">Tahmini · sayfa × soru/sayfa</span>
+  </div>`;
+  cont.innerHTML = html;
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(name) {
+  ['today','week','history','tests','review','report','badges','net','deneme','settings'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t === name ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach((el, i) => {
+    const names = ['today','week','history','tests','review','report','badges','net','deneme','settings'];
+    el.classList.toggle('active', names[i] === name);
+  });
+  if (name === 'report') { renderReport(); }
+  if (name === 'week') { renderWeek(); }
+  if (name === 'deneme') { renderDeneme(); }
+  if (name === 'tests') { filterTests(testFilter); }
+  if (name === 'badges') { checkBadges(); renderBadges(); }
+  if (name === 'settings') { renderHolidayList(); loadGoalSettings(); loadSecondBookSettings(); loadSoundPref(); loadStartDate(); loadQDensity(); }
+  if (name === 'review') { renderReview(); }
+  if (name === 'net') { renderNetCalc(); }
+  if (name === 'history') { renderHistory(); }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ============================================================
+// START
+// ============================================================
+ensureScheduleForWeek();
+renderAll();
+loadTheme();
+loadSoundPref();
+loadAppName();
+
+} // end startApp
+</script>
+</body>
+</html>
